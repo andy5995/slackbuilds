@@ -1,19 +1,12 @@
 #!/bin/bash
 
 # Slackware build script for rtorrent
-# Written by Brian Kysela 2009-11-04
-# Updated to 0.8.6 by Brian Kysela 2010-02-16
-# Updated to include rtorrent.rc 2010-04-20
-# Updated to 0.8.7 by Brian Kysela 2010-10-27
-# Patched for new ncurses in 13.37 by rworkman
-# Updated to 0.8.8 by Brian Kysela 2011-05-09
-# Updated to 0.8.9 by Brian Kysela 2011-06-22
-# Updated to 0.9.0 by Brian Kysela 2011-12-12
 
-# Updated 20240917 by B. Watson <urchlay@slackware.uk>.
+# Modified and now maintained by B. Watson <urchlay@slackware.uk>.
 # Original version had no license; modified version is
 # licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261225 bkw: updated for v0.16.32.
 # 20261221 bkw: updated for v0.16.31.
 # 20261208 bkw: updated for v0.16.29.
 # 20261115 bkw: updated for v0.16.28.
@@ -29,14 +22,21 @@
 # 20250902 bkw: updated for v0.15.6.
 # 20250124 bkw: updated for v0.15.1
 # 20241124 bkw: updated for v0.10.0.
-# 20240917 bkw:
-# - new maintainer.
-# - updated for v0.9.8.
+# 20240917 bkw: new maintainer, updated for v0.9.8.
+
+# Updated to 0.9.0 by Brian Kysela 2011-12-12
+# Updated to 0.8.9 by Brian Kysela 2011-06-22
+# Updated to 0.8.8 by Brian Kysela 2011-05-09
+# Patched for new ncurses in 13.37 by rworkman
+# Updated to 0.8.7 by Brian Kysela 2010-10-27
+# Updated to include rtorrent.rc 2010-04-20
+# Updated to 0.8.6 by Brian Kysela 2010-02-16
+# Written by Brian Kysela 2009-11-04
 
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=rtorrent
-VERSION=${VERSION:-0.16.31}
+VERSION=${VERSION:-0.16.32}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}

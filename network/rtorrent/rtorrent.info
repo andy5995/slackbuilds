@@ -1,10 +1,10 @@
 PRGNAM="rtorrent"
-VERSION="0.16.31"
+VERSION="0.16.32"
 HOMEPAGE="https://github.com/rakshasa/rtorrent"
-DOWNLOAD="https://github.com/rakshasa/rtorrent/releases/download/v0.16.31/rtorrent-0.16.31.tar.gz \
-          https://github.com/rakshasa/libtorrent/archive/v0.16.31/libtorrent-0.16.31.tar.gz"
-MD5SUM="0e4b78e3286366380dc8ad1893257c44 \
-        bf6d1258c510af548e2236a93db5b345"
+DOWNLOAD="https://github.com/rakshasa/rtorrent/releases/download/v0.16.32/rtorrent-0.16.32.tar.gz \
+          https://github.com/rakshasa/libtorrent/archive/v0.16.32/libtorrent-0.16.32.tar.gz"
+MD5SUM="dbf68d6a070e4fc76cadd8a5e6f9af49 \
+        db840181d8c8757c86d0e0247e43ec5e"
 DOWNLOAD_x86_64=""
 MD5SUM_x86_64=""
 REQUIRES=""
