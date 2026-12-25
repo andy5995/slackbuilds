@@ -1,9 +1,14 @@
 #!/bin/bash
 
-# Slackware build script for catdoc
-# Written by Cezary M. Kruk (c.kruk@bigfoot.com)
+# Slackware build script for catdoc.
+# Written by Cezary M. Kruk.
+# Modified by the SlackBuilds.org project.
+# Modified and now maintained by B. Watson <urchlay@slackware.uk>.
+# Original version had no license. Modified version is licensed under
+# the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
-# Modified by the SlackBuilds.org project
+# 20261225 bkw: take over maintenance. this is too useful to let it die.
+# No package changes, so not bumping BUILD.
 
 cd $(dirname $0) ; CWD=$(pwd)
 
@@ -21,9 +26,6 @@ if [ -z "$ARCH" ]; then
   esac
 fi
 
-# If the variable PRINT_PACKAGE_NAME is set, then this script will report what
-# the name of the created package would be, and then exit. This information
-# could be useful to other scripts.
 if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
   echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
   exit 0
@@ -33,13 +35,10 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
   LIBDIRSUFFIX=""
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-  LIBDIRSUFFIX=""
-elif [ "$ARCH" = "x86_64" ]; then
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
   LIBDIRSUFFIX="64"
 else
@@ -54,14 +53,23 @@ mkdir -p $TMP $PKG $OUTPUT
 
 cd $TMP
 rm -rf $PRGNAM-$VERSION
-tar -xvf $CWD/$PRGNAM-$VERSION.tar.gz
+tar -xvf $CWD/$PRGNAM-$VERSION.tar.gz --no-same-owner
 cd $PRGNAM-$VERSION
-chown -R root:root .
-find -L . \
- \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 -o -perm 511 \) \
- -exec chmod 755 {} \; -o \
- \( -perm 666 -o -perm 664 -o -perm 600 -o -perm 444 -o -perm 440 -o -perm 400 \) \
- -exec chmod 644 {} \;
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+
+# 20261225 bkw: patches came from Debian:
+# http://deb.debian.org/debian/pool/main/c/catdoc/catdoc_0.95-6.debian.tar.xz
+# ...which include bugfixes and improvements.
+for i in $( cat $CWD/patches/series ); do
+  echo "==> $i"
+  patch -p1 < $CWD/patches/$i
+done
+
+# 20261225 bkw: stupidity here, how did this ever work for anyone?
+sed -i 's,mkdir,mkdir -p,' mkinstalldirs
+mkdir -p $PKG/usr/share/catdoc
 
 CFLAGS="$SLKCFLAGS" \
 CXXFLAGS="$SLKCFLAGS" \
@@ -71,38 +79,17 @@ CXXFLAGS="$SLKCFLAGS" \
   --sysconfdir=/etc \
   --localstatedir=/var \
   --mandir=/usr/man \
-  --disable-debug \
   --build=$ARCH-slackware-linux
 
 make
+make install installroot=$PKG
+strip $PKG/usr/bin/* 2>/dev/null || true
+gzip -9 $PKG/usr/man/man*/*
 
-mkdir -p $PKG/usr/bin
-cd src
-  cp -a catdoc catppt wordview xls2csv $PKG/usr/bin
-cd -
-
-mkdir -p $PKG/usr/man/man1
-cd doc
-  cp -a catdoc.1 catppt.1 wordview.1 xls2csv.1 $PKG/usr/man/man1
-cd -
-
-mkdir -p $PKG/usr/share/catdoc
-cd charsets
-  rename .rpl .replchars *.rpl
-  rename .spc .specchars *.spc
-  cp -a *.txt *.replchars *.specchars $PKG/usr/share/catdoc
-cd -
-
-find $PKG | xargs file | grep -e "executable" -e "shared object" | grep ELF \
-  | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
-
-find $PKG/usr/man -type f -exec gzip -9 {} \;
-
-mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
-cp -a \
-  CODING.STD COPYING NEWS README TODO \
-    $PKG/usr/doc/$PRGNAM-$VERSION
-cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p $PKGDOC
+cp -a CODING.STD COPYING NEWS README TODO $PKGDOC
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
