@@ -1,15 +1,24 @@
 #!/bin/bash
 
-# Slackware build script for wmmixer
-# Written by Cezary M. Kruk (c.kruk@bigfoot.com)
-#
-# Modified by the SlackBuilds.org project.
+# Slackware build script for wmmixer.
+# Written by Cezary M. Kruk.
+# Modified by the SlackBuilds.org project..
+# Modified and now maintained by B. Watson <urchlay@slackware.uk>.
+# Original version of script had no license. Modified version is
+# licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
+
+# 20261226 bkw: I can't resist a WindowMaker dockapp...
+# - take over maintenance.
+# - update for v1.9.
+# - build with -laoss by default (OSS=yes to disable).
+# - get useless INSTALL out of doc dir.
+# - 1.9 adds a .desktop, so add an icon and a doinst.sh.
 
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=wmmixer
-VERSION=${VERSION:-1.5}
-BUILD=${BUILD:-3}
+VERSION=${VERSION:-1.9}
+BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -21,9 +30,6 @@ if [ -z "$ARCH" ]; then
   esac
 fi
 
-# If the variable PRINT_PACKAGE_NAME is set, then this script will report what
-# the name of the created package would be, and then exit. This information
-# could be useful to other scripts.
 if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
   echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
   exit 0
@@ -33,18 +39,12 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
-  LIBDIRSUFFIX=""
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-  LIBDIRSUFFIX=""
-elif [ "$ARCH" = "x86_64" ]; then
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
-  LIBDIRSUFFIX="64"
 else
   SLKCFLAGS="-O2"
-  LIBDIRSUFFIX=""
 fi
 
 set -e
@@ -53,34 +53,53 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $PRGNAM-$VERSION
-tar xvf $CWD/$PRGNAM-$VERSION.tar.gz
+tar xvf $CWD/$PRGNAM-$VERSION.tar.gz --no-same-owner
 cd $PRGNAM-$VERSION
-chown -R root:root .
-find -L . \
- \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
-  -o -perm 511 \) -exec chmod 755 {} \; -o \
- \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
-  -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
 
-make \
-  CXXFLAGS="$SLKCFLAGS -std=gnu++14" \
-  prefix=/usr \
-  mandir=/usr/man
+# ALSA has been standard on Slackware for ages, and -laoss makes this work
+# with it. But, allow users to choose OSS if they really want...
+if [ "${OSS:-no}" != "yes" ]; then
+  LIBS="-laoss"
+fi
 
-make install \
-  prefix=/usr \
-  mandir=/usr/man \
-  DESTDIR=$PKG
+# 20261226 bkw: .desktop file fixed to validate, plus has Icon=
+cat $CWD/$PRGNAM.desktop > $PRGNAM.desktop
 
-gzip -9 $PKG/usr/man/man1/wmmixer.1
+autoreconf -if
 
-mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
-cp -a CHANGES COPYING INSTALL README home.wmmixer \
-  $PKG/usr/doc/$PRGNAM-$VERSION
-cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+LIBS="$LIBS" \
+CFLAGS="$SLKCFLAGS" \
+CXXFLAGS="$SLKCFLAGS" \
+./configure \
+  --prefix=/usr \
+  --sysconfdir=/etc \
+  --localstatedir=/var \
+  --mandir=/usr/man \
+  --docdir=/usr/doc/$PRGNAM-$VERSION \
+  --build=$ARCH-slackware-linux
+
+make install-strip DESTDIR=$PKG
+gzip -9 $PKG/usr/man/man*/*
+
+# 20261226 bkw: icon is just a screenshot of the program.
+install -oroot -groot -m0644 -D $CWD/$PRGNAM.png \
+  $PKG/usr/share/icons/hicolor/64x64/apps/$PRGNAM.png
+
+AUDIO=OSS
+patchelf --print-needed $PRGNAM | grep -q aoss && AUDIO=ALSA
+
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p $PKGDOC
+cp -a CHANGES COPYING README $PKGDOC
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
+cat $CWD/home.wmmixer > $PKGDOC/home.wmmixer
 
 mkdir -p $PKG/install
-cat $CWD/slack-desc > $PKG/install/slack-desc
+sed "s,@AUDIO@,$AUDIO," < $CWD/slack-desc > $PKG/install/slack-desc
+cat $CWD/doinst.sh > $PKG/install/doinst.sh
 
 cd $PKG
 /sbin/makepkg -l y -c n $OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE

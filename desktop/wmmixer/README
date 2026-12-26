@@ -1,3 +1,9 @@
 wmmixer is Window Maker sound mixer dockable application
 
 wmmixer is a mixer application designed for WindowMaker.
+
+Note: by default, wmmixer is built for ALSA. If you're still using
+OSS, you can build wmmixer for OSS with 'OSS=yes' in the script's
+environment.
+
+See also: wmamixer
