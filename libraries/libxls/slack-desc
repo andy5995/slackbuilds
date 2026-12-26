@@ -13,7 +13,7 @@ libxls: binary OLE format, plus a command-line tool for converting XLS to CSV
 libxls: (named, appropriately enough, libxls2csv).
 libxls:
 libxls: Note: The command-line tool is, instead, named libxls2csv by this
-libxls: SlackBuild script to avoid conflict with xls2csv tool from catdoc
+libxls: SlackBuild script to avoid conflict with xls2csv tool from the catdoc
 libxls: package.
 libxls:
 libxls:
