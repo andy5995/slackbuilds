@@ -6,3 +6,5 @@ Each image accepts up to two related commands.  You can run them
 using mouse buttons when the application displays the image.  Using
 the alternative configuration directories you can run a few instances
 of the program which display the different sets of the images.
+
+See also: wmimagedock
