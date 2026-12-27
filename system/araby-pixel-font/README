@@ -1,0 +1,20 @@
+araby-pixel-font (Arabic and Latin pixel typeface)
+
+Araby Pixel is a pixel typeface for Arabic and Latin, drawn on one grid.
+The Arabic letters join in all their forms, lam-alef is a letter of its
+own, and vowel marks are placed by the font. Made for game menus, chat
+screens and small displays.
+
+It also has Western and Eastern Arabic digits, the Persian and Urdu
+letters peh, tcheh, jeh, veh and gaf, Latin for Western Europe, arrows,
+check marks and a few pictures.
+
+The edges are sharp at 12 pixels and its multiples (24, 36, 48).
+
+The licence is the SIL Open Font License 1.1.
+
+AI ASSISTANCE:
+Parts of this project and SlackBuild were prepared with the assistance
+of AI coding tools. The package was built, installed, used and removed
+on a full Slackware 15.0 system and checked with sbolint and sbopkglint.
+The maintainer takes full responsibility for the submitted files.
