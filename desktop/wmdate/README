@@ -1,5 +1,7 @@
-wmDate is a Window Maker calendar dockable application.
+wmdate (Window Maker calendar dockable application)
 
-wmDate is a date-display utility. It was originally based on the
-displaying lay-out of asclock (which in turn is based on the 
+wmdate is a date display utility. It was originally based on the
+display layout of asclock (which in turn is based on the 
 time-display utility used in NeXTStep).
+
+See also: wmclock, wmtime.

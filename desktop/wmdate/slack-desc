@@ -8,11 +8,11 @@
       |-----handy-ruler------------------------------------------------------|
 wmdate: wmdate (Window Maker calendar dockable application)
 wmdate:
-wmdate: wmdate is a date-display utility. It was originally based on the
-wmdate: displaying lay-out of asclock (which in turn is based on the
+wmdate: wmdate is a date display utility. It was originally based on the
+wmdate: display layout of asclock (which in turn is based on the
 wmdate: time-display utility used in NeXTStep).
 wmdate:
-wmdate: wmdate requires libDockApp library.
+wmdate:
 wmdate:
 wmdate:
 wmdate:

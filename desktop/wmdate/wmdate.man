@@ -9,7 +9,7 @@ wmdate \- A Window Maker window manager Dock app
 .SH "DESCRIPTION"
 This manual page documents briefly the
 .BR wmdate
-commands.
+command.
 This manual page was written for the Debian GNU/Linux distribution
 because the original program does not have a manual page.
 .PP
@@ -40,7 +40,7 @@ No shaped window.
 Testing Mode.
 .SH AUTHOR
 This manual page was written by Darren Benham <gecko@debian.org> and
-modified by Cezary M. Kruk.
+modified by Cezary M. Kruk (and again by B. Watson <urchlay@slackware.uk>.
 
 wmDate is Copyrighted (c) 1999 by Alban Hertroys
 All rights reserved.  See enclosed file for license details.
