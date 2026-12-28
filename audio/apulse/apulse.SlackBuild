@@ -7,6 +7,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261228 bkw: fix -current build.
 # 20250914 bkw: update for v0.1.14.
 # 20210301 bkw:
 # - Take over maintenance.
@@ -58,17 +59,26 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
-  LIBDIRSUFFIX=""
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
   LIBDIRSUFFIX=""
 elif [ "$ARCH" = "x86_64" ]; then
   SLKCFLAGS="-O2 -fPIC"
   LIBDIRSUFFIX="64"
-  # automatically detect multilib, can override with COMPAT32=no
-  [ -e /lib/libc.so.6 ] && COMPAT32="${COMPAT32:-yes}"
+  # automatically detect multilib, can override with COMPAT32=no.
+  # 20261228 bkw: on Slackware64 15.0, we could do this:
+  #[ -e /lib/libc.so.6 ] && COMPAT32="${COMPAT32:-yes}"
+  # ...but -current partially supports multilib now: has libc.so.6,
+  # gcc's -m32 works, but there's no 32-bit libglib-2.0 so apulse
+  # won't build as 32-bit.
+  CTEST="$TMP/$( mcookie ).c"
+  echo "int main(int argc, char **argv) { return 0; }" > $CTEST
+  gcc -m32 -o /dev/null $CTEST -lglib-2.0 &>/dev/null && \
+    COMPAT32="${COMPAT32:-yes}"
+  rm -f $CTEST
+elif [ "$ARCH" = "aarch64" ]; then
+  SLKCFLAGS="-O2 -fPIC"
+  LIBDIRSUFFIX="64"
 else
   SLKCFLAGS="-O2"
   LIBDIRSUFFIX=""
@@ -81,6 +91,7 @@ buildit() {
   mkdir -p build
   cd build
     cmake \
+      -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -DAPULSEPATH=/usr/lib$2${AP_SUBDIR} \
       -DAPULSE_SEARCH_PATHS=/usr/lib${AP_SUBDIR}:/usr/lib${LIBDIRSUFFIX}${AP_SUBDIR} \
       -DCMAKE_INSTALL_PREFIX=/usr \
