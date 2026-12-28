@@ -1,3 +1,5 @@
+sfnt2woff (font converter)
+
 sfnt2woff is a utility to convert TrueType and OpenType fonts to WOFF
 fonts.
 

@@ -2,7 +2,8 @@
 
 # Slackware build script for sfnt2woff
 
-# Copyright 2016 Ryan S. Northrup <northrup@yellowapple.us>
+# Copyright 2016 Ryan S. Northrup
+# Modified and now maintained by B. Watson <urchlay@slackware.uk>.
 # All rights reserved.
 #
 # Redistribution and use of this script, with or without modification,
@@ -23,6 +24,7 @@
 #  NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 #  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# 20261228 bkw: take over maintenance (no package changes).
 # 20260815 bkw: Modified by SlackBuilds.org, BUILD=2:
 # - actually use SLKCFLAGS.
 # - add LICENSE and README.md to doc dir.
@@ -54,11 +56,9 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-elif [ "$ARCH" = "x86_64" ]; then
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
 else
   SLKCFLAGS="-O2"
