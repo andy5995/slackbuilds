@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261228 bkw: fix -current build (CFLAGS)>
 # 20220315 bkw: the old BitchX was removed a few weeks ago because it
 # won't compile on Slackware 15.0. This build is for a fork that's a
 # lot more up to date. I asked the maintainer of the old package if he
@@ -70,7 +71,7 @@ find -L .  -perm /111 -a \! -perm 755 -a -exec chmod 755 {} \+ -o \
 
 SHLIB_LD="gcc -shared -Wl,-s" \
 LDFLAGS="-Wl,-s" \
-CFLAGS="$SLKCFLAGS -fcommon" \
+CFLAGS="$SLKCFLAGS -fcommon -std=gnu89 -Wno-error -Wno-int-conversion" \
 ./configure \
   --prefix=/usr \
   --libdir=/usr/lib${LIBDIRSUFFIX} \
