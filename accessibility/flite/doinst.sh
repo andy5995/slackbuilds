@@ -1,7 +1,6 @@
-if ! grep "(flite)" usr/info/dir 1>/dev/null 2>/dev/null; then
-  cat << EOF >> usr/info/dir
-
-Miscellaneous
-* FLITE:  (flite).                Flite, a small, fast speech synthesis engine.
-EOF
+if [ -x /usr/bin/install-info -a -d usr/info ]; then
+  ( cd usr/info
+    rm -f dir
+    for i in *.info*; do /usr/bin/install-info $i dir 2>/dev/null; done
+  )
 fi
