@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261228 bkw: fix cmake stupidity on -current.
 # 20250817 bkw: correct typo in README. thanks to Alan Rubin for noticing.
 # package doesn't change, so BUILD is still 1.
 
@@ -89,6 +90,7 @@ fi
 mkdir -p build
 cd build
   cmake \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_C_FLAGS_RELEASE="$SLKCFLAGS -DNDEBUG" \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DLIB_SUFFIX=${LIBDIRSUFFIX} \
