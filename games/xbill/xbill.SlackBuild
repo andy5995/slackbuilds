@@ -7,6 +7,10 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261228 bkw, BUILD=4:
+# - fix -current build (-std=gnu89).
+# - chown /var/games/xbill in SlackBuild, not in doinst.sh.
+
 # 20241201 bkw: BUILD=3.
 # - Resurrected; this was removed from the 13.0 repo ages ago.
 # - New maintainer.
@@ -20,7 +24,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=xbill
 VERSION=${VERSION:-2.1}
-BUILD=${BUILD:-3}
+BUILD=${BUILD:-4}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -45,13 +49,10 @@ OUTPUT=${OUTPUT:-/tmp}
 # i'd guess if this box runs x-apps, it probably has...
 FCAPS=${FCAPS:-true}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
   LIBDIRSUFFIX=""
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-  LIBDIRSUFFIX=""
-elif [ "$ARCH" = "x86_64" ]; then
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
   LIBDIRSUFFIX="64"
 else
@@ -65,13 +66,13 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $PRGNAM-$VERSION
-tar xvf $CWD/$PRGNAM-$VERSION.tar.gz
+tar xvf $CWD/$PRGNAM-$VERSION.tar.gz --no-same-owner
 cd $PRGNAM-$VERSION
-chown -R root:root .
-find -L .  -perm /111 -a \! -perm 755 -a -exec chmod -h 755 {} + -o \
-        \! -perm /111 -a \! -perm 644 -a -exec chmod -h 644 {} +
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
 
-SLKCFLAGS+=" -Wl,-s"
+SLKCFLAGS+=" -Wl,-s -std=gnu89"
 
 LIBS="-lXpm" \
 CFLAGS="$SLKCFLAGS" \
@@ -94,6 +95,10 @@ gzip -9 $PKG/usr/man/man*/*
 
 # Don't overwrite hi-scores, if any
 mv $PKG/var/games/xbill/scores $PKG/var/games/xbill/scores.new
+
+# Allow group games write and disallow write access to others
+chgrp -R games $PKG/var/games/xbill
+chmod -R g+w,o-w $PKG/var/games/xbill
 
 # Do a little trick to disallow cheating, hopefully
 # Note: we do the privs stuff in doinst.sh

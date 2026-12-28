@@ -11,10 +11,6 @@ config() {
 # Keep old hi-scores if any
 config var/games/xbill/scores.new
 
-# Allow group games write and disallow write access to others
-chgrp -R games var/games/xbill
-chmod -R g+w,o-w var/games/xbill
-
 if [ -x /usr/bin/update-desktop-database ]; then
   /usr/bin/update-desktop-database -q usr/share/applications >/dev/null 2>&1
 fi
