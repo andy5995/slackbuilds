@@ -6,6 +6,8 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261228 bkw: fix build on -current.
+
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=paranoia
@@ -33,11 +35,9 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-elif [ "$ARCH" = "x86_64" ]; then
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
 else
   SLKCFLAGS="-O2"
@@ -51,9 +51,16 @@ cd $TMP
 rm -rf $PRGNAM-$VERSION
 mkdir -p $PRGNAM-$VERSION
 cd $PRGNAM-$VERSION
-tar xvf $CWD/$SRCNAME-$VERSION.tar.gz --strip-components=2 games/paranoia
-chown -R root:root .
+tar xvf $CWD/$SRCNAME-$VERSION.tar.gz \
+  --strip-components=2 \
+  --no-same-owner \
+  games/paranoia
 chmod 644 *
+
+# 20261228 bkw: based on a patch Ponce found for -current that adds
+# return types for functions... but this one also adds ANSI function
+# signatures for future-proofing.
+patch -p0 < $CWD/ansi_c.diff
 
 # Don't bother with the Makefile, this is a single source file,
 # and it'd be more work to beat the Makefile into shape than to just
