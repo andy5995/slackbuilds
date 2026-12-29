@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261228 bkw: fix -current build.
 # 20250114 bkw: updated for v0.2.11.
 # - added file(1) magic for saved opencomal programs.
 # Upstream resumed development after a long hiatus, so there might be
@@ -43,11 +44,9 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-elif [ "$ARCH" = "x86_64" ]; then
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
 else
   SLKCFLAGS="-O2"
@@ -84,10 +83,10 @@ tar xvf $CWD/$PRGNAM-$VERSION.tar.gz \
         --exclude='*/*/*/._*' \
         --exclude='*/.gitignore' \
         --exclude='*/*/.gitignore' \
-        --exclude='*/*/*/.gitignore'
+        --exclude='*/*/*/.gitignore' \
+        --no-same-owner
 
 # 20250114 bkw: don't trust the tarball permissions.
-chown -R root:root .
 find . -type d -exec chmod 755 {} + -o -type f -exec chmod 644 {} +
 
 # 20250114 bkw: the patches I created for 0.2.6 have all been applied
@@ -99,7 +98,7 @@ patch -p1 < $CWD/makefile.diff
 
 # not 100% sure -j1 is needed, but this is a small program anyway.
 rm -f src/*.{d,o}
-make -j1 -C src PROFILE="$SLKCFLAGS"
+make -j1 -C src PROFILE="$SLKCFLAGS -std=gnu89"
 
 # no 'make install' target.
 mkdir -p $PKG/usr/bin
