@@ -25,6 +25,7 @@
 # OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# 20261229 bkw: fix -current build.
 # 20261004 bkw: BUILD=6, add -std=gnu17 for 16.0a1's new gcc.
 # 20230107 bkw: BUILD=5, fix doinst.sh.
 # 20211022 bkw: BUILD=4, new-style icons.
@@ -66,6 +67,10 @@ else
   SLKCFLAGS="-O2"
 fi
 SLKCFLAGS+=" -std=gnu17"
+
+# 20261229 bkw: -current needs -fpermissive, but on 15.0, it produces
+# a ton of warnings. Only use it if we need it.
+gcc --version | head -1 | fgrep -q ' 11.' || SLKCFLAGS+=" -fpermissive"
 
 set -e
 
