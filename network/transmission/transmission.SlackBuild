@@ -24,6 +24,7 @@
 # OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# 20261229 bkw: fix -current build.
 # 20261208 bkw: update for v4.1.5, old change comments to Changes.old.
 # 20261025 bkw: update for v4.1.4, *force* SLKCFLAGS to work.
 # 20260720 bkw: document the fact that SLKCFLAGS -O2 isn't used.
@@ -139,6 +140,7 @@ PKGDOC=$PKG$DOC
 mkdir -p build
 cd build
   cmake \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DRUN_CLANG_TIDY=OFF \
     -DENABLE_TESTS=OFF \
     -DENABLE_WERROR=OFF \
