@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261229 bkw: fix build on -current (we no longer have ld.gold).
 # 20260719 bkw: upstream changed github username, fix .info.
 # 20250615 bkw: updated for 4.14.2.
 # 20250329 bkw: updated for 4.14.1.
@@ -73,16 +74,14 @@ case "$ARCH" in
         exit 1 ;;
 esac
 
-if [ "$ARCH" = "x86_64" ]; then
-  SLKCFLAGS="-O2 -fPIC"
-  LIBDIRSUFFIX="64"
-elif [ "$ARCH" = "aarch64" ]; then
+if [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
   LIBDIRSUFFIX="64"
 else
   SLKCFLAGS="-O2"
   LIBDIRSUFFIX=""
 fi
+SLKCFLAGS+=" -DNDEBUG"
 
 set -e
 
@@ -90,11 +89,11 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $PRGNAM-g$VERSION $PRGNAM-$VERSION
-tar xvf $CWD/$PRGNAM-g$VERSION.tar.gz
+tar xvf $CWD/$PRGNAM-g$VERSION.tar.gz --no-same-owner
 cd $PRGNAM-g$VERSION || cd $PRGNAM-$VERSION
-chown -R root:root .
-find -L .  -perm /111 -a \! -perm 755 -a -exec chmod 755 {} \+ -o \
-        \! -perm /111 -a \! -perm 644 -a -exec chmod 644 {} \+
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
 
 # 20201027 bkw: fix the '<unknown version>' in the window title. This
 # used to be done in an uglier way (with a patch that occasionally broke
@@ -103,10 +102,6 @@ sed -i '/COMMAND.*UpdateRevision/s,^,# ,' src/CMakeLists.txt
 ( echo "#define GIT_DESCRIPTION \"$VERSION\""
   echo "#define GIT_HASH \"release\""
   echo "#define GIT_TIME __DATE__" ) > src/gitinfo.h
-
-# 3.1.0 started needing -DNDEBUG. Using ld.gold speeds up the final link
-# enough to be worth using (saves 17+ sec on my test box).
-SLKCFLAGS="$SLKCFLAGS -DNDEBUG -fuse-ld=gold"
 
 # 20200302 bkw: gcc 5.5 needs this, not sure it's required by the C++ spec
 sed -i '1i#include <cmath>' \
@@ -151,11 +146,12 @@ done
 mkdir -p $PKG/usr/share/pixmaps
 ln -s ../icons/hicolor/64x64/apps/$PRGNAM.png $PKG/usr/share/pixmaps/$PRGNAM.png
 
-cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
-cat $CWD/README_SBo.txt > $PKG/usr/doc/$PRGNAM-$VERSION/README_SBo.txt
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
+cat $CWD/README_SBo.txt > $PKGDOC/README_SBo.txt
 
 # Fix DOS CRLF line endings. The stuff in licenses/ is already OK, for 2.3.2.
-sed -i 's/\r//' $PKG/usr/doc/$PRGNAM-$VERSION/*.*
+sed -i 's/\r//' $PKGDOC/*.*
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
