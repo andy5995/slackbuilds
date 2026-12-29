@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261229 bkw: fix -current build.
 # 20261020 bkw: switch to a maintained upstream, update for v3.0.
 # 20170302 bkw: use long-format githhub URL
 
@@ -59,8 +60,7 @@ find . ! -type l    -a \( \
   \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
   \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
 
-CFLAGS="$SLKCFLAGS" \
-CXXFLAGS="$SLKCFLAGS" \
+CFLAGS="$SLKCFLAGS -std=gnu99" \
 meson setup \
   --buildtype=release \
   --infodir=/usr/info \
