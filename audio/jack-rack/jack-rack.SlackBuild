@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261229 bkw: turns out we need yet another flag for -current.
 # 20261004 bkw: BUILD=2, add -std=gnu17 for 16.0a1's new gcc.
 # 20250830 bkw: new release after 18 years of nothing!
 # - update for v1.5.0.
@@ -49,7 +50,7 @@ else
   SLKCFLAGS="-O2"
   LIBDIRSUFFIX=""
 fi
-SLKCFLAGS+=" -std=gnu17"
+SLKCFLAGS+=" -std=gnu17 -Wno-implicit-function-declaration"
 
 set -e
 
@@ -72,7 +73,6 @@ fi
 # --docdir not supported
 LDFLAGS="-lm -ldl" \
 CFLAGS="$SLKCFLAGS" \
-CXXFLAGS="$SLKCFLAGS" \
 ./configure \
   --prefix=/usr \
   --libdir=/usr/lib${LIBDIRSUFFIX} \
