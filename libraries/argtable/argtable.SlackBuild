@@ -22,6 +22,7 @@
 
 # Modified by the SlackBuilds.org Project
 
+# 20261229 bkw: fix -current build (pre-16.0).
 # 20211121 bkw: BUILD=2, get rid of .la files for -current.
 # 20140210 bkw:
 # - took over maintenance
@@ -64,13 +65,10 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
   LIBDIRSUFFIX=""
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-  LIBDIRSUFFIX=""
-elif [ "$ARCH" = "x86_64" ]; then
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
   LIBDIRSUFFIX="64"
 else
@@ -84,11 +82,14 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $PRGNAM$SRCVER
-tar xvf $CWD/$PRGNAM$SRCVER.tar.gz
+tar xvf $CWD/$PRGNAM$SRCVER.tar.gz --no-same-owner
 cd $PRGNAM$SRCVER
-chown -R root:root .
-find -L .  -perm /111 -a \! -perm 755 -a -exec chmod 755 {} \+ -o \
-        \! -perm /111 -a \! -perm 644 -a -exec chmod 644 {} \+
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+
+# 20261229 bkw: -current's gcc is pickier about missing includes.
+sed -i '1i#include <ctype.h>' src/arg_int.c
 
 # man and html pages misuse autoconf macros
 patch -p1 < $CWD/doc_paths.diff
@@ -124,12 +125,12 @@ ln -s ${PRGNAM}2.3.gz $MAN3/$PRGNAM.3.gz
 # the same information, much smaller. If anyone *really* wants the bloated
 # docs, they can set PS=yes and/or PDF=yes.
 
-DOCDIR=$PKG/usr/doc/$PRGNAM-$VERSION
-[ "${PS:-no}" != "yes" ] && rm -f $DOCDIR/*.ps
-[ "${PDF:-no}" != "yes" ] && rm -f $DOCDIR/*.pdf
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+[ "${PS:-no}" != "yes" ] && rm -f $PKGDOC/*.ps
+[ "${PDF:-no}" != "yes" ] && rm -f $PKGDOC/*.pdf
 
-cp -a AUTHORS ChangeLog COPYING README $DOCDIR
-cat $CWD/$PRGNAM.SlackBuild > $DOCDIR/$PRGNAM.SlackBuild
+cp -a AUTHORS ChangeLog COPYING README $PKGDOC
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
