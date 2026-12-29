@@ -12,7 +12,7 @@ gpicview: GPicView is a simple image viewer made for the LXDE desktop,
 gpicview: but has minimal dependencies and low memory usage, depending
 gpicview: only on GTK+-2.0 system libraries.
 gpicview:
-gpicview:
+gpicview: This package was built for GTK+@GTK@
 gpicview:
 gpicview:
 gpicview:

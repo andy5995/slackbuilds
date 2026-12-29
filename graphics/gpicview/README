@@ -5,3 +5,6 @@ program is not intended to be powerful or feature-rich. It's meant
 to replace the default image viewer of current desktop systems.
 Fast startup, low memory usage, and a simple user interface make it a
 good choice for the default viewer.
+
+The default UI is GTK+2. If you want to build this with GTK+3,
+export GTK3=yes in the script's environment.
