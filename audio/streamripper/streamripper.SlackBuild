@@ -23,6 +23,7 @@
 # OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# 20261230 bkw: fix -current build.
 # 20261226 bkw:
 # - take over maintenance.
 # - update for v1.68.0.
@@ -67,7 +68,8 @@ else
   SLKCFLAGS="-O2"
   LIBDIRSUFFIX=""
 fi
-SLKCFLAGS+=" -DNDEBUG"
+# 20261230 bkw: why isn't __UNIX__ already defined on -current? *shrug*
+SLKCFLAGS+=" -DNDEBUG -D__UNIX__"
 
 set -e
 
