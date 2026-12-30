@@ -1,8 +1,8 @@
 cwiid (tools for the Nintendo Wii remote)
 
-CWiid is a collection of Linux tools written in C for interfacing to the
-Nintendo Wiimote, including an event-based API, an event/mouse/joystick
-driver, and GUI/control panel.
+CWiid is a collection of Linux tools written in C for interfacing
+to the Nintendo Wiimote, including an event-based API and an
+event/mouse/joystick driver.
 
 To start cwiid's wminput daemon on boot, edit /etc/rc.d/rc.cwiid.conf
 if needed (only needed if you have multiple wiimotes), then
@@ -12,3 +12,10 @@ e.g. /etc/rc.d/rc.local:
 if [ -x /etc/rc.d/rc.cwiid ]; then
   /etc/rc.d/rc.cwiid start
 fi
+
+Upgrade note: The previous version of this SlackBuild included
+"wmgui", a graphical tool intended for configuring cwiid devices. This
+has been removed by upstream. If you actually used wmgui, and will
+miss it, please contact the SlackBuild maintainer. It would be
+possible to re-add to the build, but I won't unless someone actually
+cares enough to ask for it.
