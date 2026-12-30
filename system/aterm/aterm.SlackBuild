@@ -23,6 +23,7 @@
 # OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# 20261230 bkw: fix -current build.
 # 20261008 bkw: align with new template; no other changes.
 # 20241010 bkw: v1.0.1, BUILD=2
 # - take over maintenance.
@@ -95,8 +96,7 @@ for i in $CWD/patches/*.diff; do
   patch -p1 < $i
 done
 
-CFLAGS="$SLKCFLAGS" \
-CXXFLAGS="$SLKCFLAGS" \
+CFLAGS="$SLKCFLAGS -fpermissive -std=gnu89" \
 ./configure \
   --prefix=/usr \
   --libdir=/usr/lib${LIBDIRSUFFIX} \
