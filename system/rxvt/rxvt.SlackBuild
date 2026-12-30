@@ -15,6 +15,7 @@
 # the screenshot (the only one) isn't archived. So the docs have dead
 # links, *shrug*.
 
+# 20261230 bkw: finish fixing -current build (patch from Ponce's repo).
 # 20261004 bkw: BUILD=7, add -std=gnu17 for 16.0a1's new gcc.
 
 cd $(dirname $0) ; CWD=$(pwd)
@@ -50,6 +51,8 @@ else
   SLKCFLAGS="-O2"
 fi
 SLKCFLAGS+=" -std=gnu17"
+SLKCFLAGS+=" -Wno-incompatible-pointer-types "
+SLKCFLAGS+=" -Wno-implicit-function-declaration"
 
 set -e
 
@@ -94,6 +97,10 @@ CXXFLAGS="$SLKCFLAGS" \
   --enable-xgetdefault \
   --enable-old-selection \
   --build=$ARCH-slackware-linux
+
+# set location of utmp and wtmp manually, configure doesn't detect them
+sed -i 's|.*RXVT_UTMP_FILE.*|#define RXVT_UTMP_FILE "/run/utmp"|' config.h
+sed -i 's|.*RXVT_WTMP_FILE.*|#define RXVT_WTMP_FILE "/var/log/wtmp"|' config.h
 
 make
 make install DESTDIR=$PKG
