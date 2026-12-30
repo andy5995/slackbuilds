@@ -27,6 +27,7 @@
 #  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 #  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# 20261229 bkw: fix build on -current.
 # 20230108 bkw: fix PRINT_PACKAGE_NAME.
 # 20211101 bkw: v106 BUILD=3
 # - revert to v106! someone other than me upgraded this for higan
@@ -81,18 +82,12 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
-  LIBDIRSUFFIX=""
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-  LIBDIRSUFFIX=""
-elif [ "$ARCH" = "x86_64" ]; then
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
-  LIBDIRSUFFIX="64"
 else
   SLKCFLAGS="-O2"
-  LIBDIRSUFFIX=""
 fi
 
 set -e
@@ -103,13 +98,15 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $PRGNAM-$VERSION
-tar xvf $CWD/$PRGNAM-$VERSION.tar.gz
+tar xvf $CWD/$PRGNAM-$VERSION.tar.gz --no-same-owner
 cd $PRGNAM-$VERSION
 
 # Bletcherous permissions, please don't replace with template code.
 find . -type d -exec chmod 0755 {} \+
 find . -type f -exec chmod 0644 {} \+
-chown -R root:root .
+
+# 20261229 bkw: -current hates missing includes even more than 15.0 does.
+sed -i '1i#include <stdexcept>' nall/arithmetic/natural.hpp
 
 # Thanks to the Arch folks for these patches. -flags allows us to pass
 # custom CFLAGS, and -paths makes the emulator look in /usr/share/higan
@@ -187,8 +184,9 @@ done
 # Sadly there are no docs in v106. I found a docs/ dir in git, but it's not
 # in the release 7z archive. Apparently this is because the git archive is
 # somehow unofficial...?
-mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
-cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p $PKGDOC
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
