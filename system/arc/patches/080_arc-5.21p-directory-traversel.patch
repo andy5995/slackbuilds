@@ -1,0 +1,24 @@
+Author: Hans de Goede <hdegoede@redhat.com>
+Forwarded: no
+Description: Fix directory traversal bugs
+ arc archives do not contain directory hierarchies, only filenames, so refuse
+ to operate on archives which have the directory-seperator inside filenames.
+Bug-Debian: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=774527
+Bug-Fedora: https://bugzilla.redhat.com/show_bug.cgi?id=1179143
+Signed-off-by: Hans de Goede <hdegoede@redhat.com>
+
+---
+Index: arc/arcio.c
+===================================================================
+--- arc.orig/arcio.c
++++ arc/arcio.c
+@@ -109,6 +109,9 @@ readhdr(hdr, f)			/* read a header from
+ #if	_MTS
+ 	(void) atoe(hdr->name, strlen(hdr->name));
+ #endif
++	if (strchr(hdr->name, CUTOFF) != NULL)
++		arcdie("%s contains illegal filename %s", arcname, hdr->name);
++
+ 	for (i = 0, hdr->size=0; i<4; hdr->size<<=8, hdr->size += dummy[16-i], i++);
+ 	hdr->date = (short) ((dummy[18] << 8) + dummy[17]);
+ 	hdr->time = (short) ((dummy[20] << 8) + dummy[19]);

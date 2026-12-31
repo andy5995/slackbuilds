@@ -1,0 +1,20 @@
+Description: this patch fixes a spelling error in arc's man page.
+ This error is already fixed upstream but not released yet.
+Author: Klaus Reimer <kay@debian.org>
+Origin: upstream
+Last-Update: 2011-01-01
+
+---
+Index: arc/arc.1
+===================================================================
+--- arc.orig/arc.1
++++ arc/arc.1
+@@ -137,7 +137,7 @@ everything following is part of the pass
+ .I Arc
+ Version 2 differs from version 1 in that archive entries
+ are automatically compressed when they are added to the archive,
+-making a separate compression step unecessary.  The nature of the
++making a separate compression step unnecessary.  The nature of the
+ compression is indicated by the header version number placed in
+ each archive entry, as follows:
+ .nf
