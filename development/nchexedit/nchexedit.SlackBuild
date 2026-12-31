@@ -13,12 +13,13 @@
 # We're using most of Debian's patches, the _5 in VERSION is their
 # patchlevel.
 
+# 20261231 bkw: update for v0.9.7_7.3 (fixes -current build).
 # 20210905 bkw: update for v0.9.7_7.1, fix -current segfault issue.
 
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=nchexedit
-VERSION=${VERSION:-0.9.7_7.1}
+VERSION=${VERSION:-0.9.7_7.3}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -45,13 +46,10 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
   LIBDIRSUFFIX=""
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-  LIBDIRSUFFIX=""
-elif [ "$ARCH" = "x86_64" ]; then
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
   LIBDIRSUFFIX="64"
 else
@@ -65,7 +63,7 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $SRCNAM-$SRCVER
-tar xvf $CWD/$SRCNAM-$SRCVER.tar.gz
+tar xvf $CWD/$SRCNAM-$SRCVER.tar.gz --no-same-owner
 cd $SRCNAM-$SRCVER
 
 # Include most of Debian's patches. They rename the binary to 'hexeditor'
@@ -73,7 +71,7 @@ cd $SRCNAM-$SRCVER
 # are unnecessary. The ones we apply are bugfixes, a couple of which are
 # crucial (search command didn't work on 64-bit, buffer overruns, segfault
 # if the terminal's too small), and the rest are valid but nitpicky.
-tar xvf $CWD/${DEBNAME}_${SRCVER}+orig-${DEBVER}.debian.tar.xz
+tar xvf $CWD/${DEBNAME}_${SRCVER}+orig-${DEBVER}.debian.tar.xz --no-same-owner
 rm -f debian/patches/fix_hexedit_references.patch \
       debian/patches/hexedit_lsm.patch \
       debian/patches/hurd_path_max.patch \
@@ -83,9 +81,9 @@ rm -f debian/patches/fix_hexedit_references.patch \
       debian/patches/fix_its_typo.patch \
       debian/patches/fix_spelling_errors.patch
 
-chown -R root:root .
-find -L .  -perm /111 -a \! -perm 755 -a -exec chmod 755 {} \+ -o \
-        \! -perm /111 -a \! -perm 644 -a -exec chmod 644 {} \+
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
 
 # Apply the patches we didn't rm.
 for i in $( cat debian/patches/series ); do
@@ -114,7 +112,7 @@ sed -i \
 # on startup.
 sed -i 's,-lncurses,-lncursesw,g' configure
 
-SLKCFLAGS+=" -fcommon"
+SLKCFLAGS+=" -fcommon -std=gnu89"
 
 CFLAGS="$SLKCFLAGS" \
 CXXFLAGS="$SLKCFLAGS" \
@@ -135,9 +133,10 @@ gzip -9 $PKG/usr/man/man1/$PRGNAM.1
 rm -f $PKG/usr/info/*
 gzip -9c docs/$PRGNAM.info > $PKG/usr/info/$PRGNAM.info.gz
 
-mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
-cp -a AUTHORS COPYING ChangeLog NEWS README $PKG/usr/doc/$PRGNAM-$VERSION
-cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p $PKGDOC
+cp -a AUTHORS COPYING ChangeLog NEWS README $PKGDOC
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
