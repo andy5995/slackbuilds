@@ -89,6 +89,10 @@ find -L .  -type f -a -exec chmod 644 {} + -o \
 
 LIB=lib$LIBDIRSUFFIX
 
+# 20261231 bkw: this thing converts fortran code to C, then calls gcc to
+# compile the C code. the code it generates needs -std=gnu99, so:
+sed -i '/CFLAGS/s,-pipe,-pipe -std=gnu99,' src/include/vif.h
+
 # Make the man page show the vif version.
 sed -i "/\\.Os/s,LINUX,$VERSION," src/man/vif.1
 
@@ -96,8 +100,14 @@ sed -i "/\\.Os/s,LINUX,$VERSION," src/man/vif.1
 # commands, so...
 find . -name Makefile | xargs sed -i '/\$(\(C_COMPILER\|VIF\))/s,@ *,,'
 
+# 20261231 bkw: -current needs gcc -fpermissive. 15.0 doesn't, plus using
+# it spews a bunch of warnings.
+if ! gcc -xc -c -fpermissive -o/dev/null /dev/null 2>&1 | grep -q warning; then
+  SLKCFLAGS+=" -fpermissive"
+fi
+
 # Can't pass CFLAGS or COPT just for optimization flags...
-sed -i "/COPT/s,-O2,$SLKCFLAGS," Makefile
+sed -i "/COPT/s,-O2,$SLKCFLAGS -std=gnu99," Makefile
 
 [ "$CHECK" = "yes" ] && make check 2>&1 | tee make_check.log
 
