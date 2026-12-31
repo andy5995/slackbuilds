@@ -6,6 +6,8 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261231 bkw: fix -current build.
+
 # Notes:
 
 # Abandon all hope, ye who attempt to build this on non-x86_64
@@ -73,14 +75,26 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $SRCNAM-$VERSION
-tar xvf $CWD/$SRCNAM-$VERSION.tar.xz
+tar xvf $CWD/$SRCNAM-$VERSION.tar.xz --no-same-owner
 cd $SRCNAM-$VERSION
-chown -R root:root .
-find -L .  -perm /111 -a \! -perm 755 -a -exec chmod 755 {} \+ -o \
-        \! -perm /111 -a \! -perm 644 -a -exec chmod 644 {} \+
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+
+# Upstream recommends ld.gold, but Slackware -current no longer has it.
+if which ld.gold &>/dev/null; then
+  LINKER=gold
+else
+  LINKER=bfd
+fi
+
+# -current needs this.... it doesn't to change the execution of
+# compiled BASIC programs, that I can detect anyway.
+sed -i 's/,nojumps//' AMD64/definitions.s dumpstack.s dumpregs.s
 
 runmake() {
   make -f Makefile.gcc \
+    LINKER=$LINKER \
     OPT="$SLKCFLAGS" \
     PIE=1 \
     LTO=1 \
@@ -103,7 +117,8 @@ runmake install
 # I modified them slightly to make them ECMA-55 compatible. They also
 # work in bas55, and may show up in a future release of it.
 
-# PI.BAS is my own BASIC port of pi.py from https://github.com/MrBlaise/learnpython/
+# PI.BAS is my own BASIC port of pi.py from:
+# https://github.com/MrBlaise/learnpython/
 
 EXTRA=$PKG/usr/share/$PRGNAM/examples
 mkdir -p $EXTRA
