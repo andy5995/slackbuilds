@@ -24,6 +24,7 @@
 
 # Now maintained by B. Watson <urchlay@slackware.uk>
 
+# 20261231 bkw: fix -current build.
 # 20210809 bkw:
 # - BUILD=3
 # - add patch for Shift/Meta/Super/Win key names
@@ -92,7 +93,7 @@ patch -p1 < $CWD/50-display.patch
 # another patch from debian, recognize shift/meta/super key names.
 patch -p1 < $CWD/52-yeahkeys.patch
 
-make FLAGS="$SLKCFLAGS" LIB_DIRS="-L/usr/lib$LIBDIRSUFFIX"
+make FLAGS="$SLKCFLAGS -std=gnu89" LIB_DIRS="-L/usr/lib$LIBDIRSUFFIX"
 strip $PRGNAM
 mkdir -p $PKG/usr/bin
 make install PREFIX=$PKG/usr
