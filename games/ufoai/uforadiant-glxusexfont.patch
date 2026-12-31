@@ -1,0 +1,80 @@
+Description: Make uforadiant's OpenGL font with glXUseXFont, not pangox
+ gdk_gl_font_use_pango_font() (gtkglext) uses Pango's old X backend,
+ pangox (pangox-compat), which has no create_hb_font. Pango 1.44 and
+ later shape text with HarfBuzz, so pango_font_get_metrics() on the
+ pangox font called a NULL function pointer and uforadiant segfaulted
+ while realizing its first GL view (glfont_create, mainframe.cpp:693).
+ Build the display lists from an X core font with glXUseXFont instead.
+Author: Enrique Felix
+Last-Update: 2026-12-31
+
+--- a/src/tools/radiant/libs/gtkutil/glfont.cpp
++++ b/src/tools/radiant/libs/gtkutil/glfont.cpp
+@@ -21,38 +21,47 @@
+ 
+ #include "glfont.h"
+ #include <GL/gl.h>
++#include <GL/glx.h>
++#include <gdk/gdkx.h>
+ #include "debugging/debugging.h"
+-#include <gtk/gtkglwidget.h>
+ 
++/* The OpenGL font comes straight from an X core font with glXUseXFont.
++ * gdk_gl_font_use_pango_font() went through Pango's old X backend
++ * (pangox), which supplies no HarfBuzz font; Pango 1.44 and later shape
++ * with HarfBuzz, so asking pangox for the font's metrics called a NULL
++ * function pointer and uforadiant crashed while creating its GL views.
++ * font_string (a Pango name such as "Sans 10") is only logged: the
++ * first core font found below is used. */
+ GLFont glfont_create (const std::string& font_string)
+ {
+-	GLuint font_list_base = glGenLists(256);
+-	gint font_height = 0;
+-
+-	PangoFontDescription* font_desc = pango_font_description_from_string(font_string.c_str());
+-
+-	PangoFont* font = gdk_gl_font_use_pango_font(font_desc, 0, 256, font_list_base);
+-
+-	if (font != 0) {
+-		PangoFontMetrics* font_metrics = pango_font_get_metrics(font, 0);
+-
+-		font_height = pango_font_metrics_get_ascent(font_metrics) + pango_font_metrics_get_descent(font_metrics);
+-		font_height = PANGO_PIXELS(font_height);
+-
+-		pango_font_metrics_unref(font_metrics);
+-	} else {
++	static const char* const core_fonts[] = {
++		"-*-helvetica-medium-r-normal--12-*-*-*-*-*-iso8859-1",
++		"-*-fixed-medium-r-normal--13-*-*-*-*-*-iso8859-1",
++		"fixed",
++		0
++	};
++	Display* display = gdk_x11_get_default_xdisplay();
++	XFontStruct* font = 0;
++	const char* name = 0;
++
++	for (int i = 0; core_fonts[i] != 0 && font == 0; ++i) {
++		name = core_fonts[i];
++		font = XLoadQueryFont(display, name);
++	}
++	if (font == 0) {
+ 		globalErrorStream() << "Failed to initialize font " << font_string << "\n";
+-		pango_font_description_free(font_desc);
+ 		return GLFont(-1, -1);
+ 	}
+ 
+-	pango_font_description_free(font_desc);
++	GLuint font_list_base = glGenLists(256);
++	glXUseXFont(font->fid, 0, 256, font_list_base);
++	gint font_height = font->ascent + font->descent;
++	XFreeFont(display, font);
+ 
+-	// fix for pango/gtkglext metrix bug
+ 	if (font_height > 16)
+ 		font_height = 16;
+ 
+-	globalOutputStream() << "Use font " << font_string << "\n";
++	globalOutputStream() << "Use font " << name << " for " << font_string << "\n";
+ 
+ 	return GLFont(font_list_base, font_height);
+ }
