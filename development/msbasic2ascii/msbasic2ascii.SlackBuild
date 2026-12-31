@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261231 bkw: fix -current build.
 # 20250223 bkw: update for latest upstream git, 0.2+20250222_db15677.
 # Got an email from upstream, he's moved the code to github and done a
 # bit of work on it recently.
@@ -37,11 +38,9 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-elif [ "$ARCH" = "x86_64" ]; then
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
 else
   SLKCFLAGS="-O2"
@@ -53,11 +52,11 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $SRCNAM-$COMMIT
-tar xvf $CWD/$SRCNAM-$COMMIT.tar.gz
+tar xvf $CWD/$SRCNAM-$COMMIT.tar.gz --no-same-owner
 cd $SRCNAM-$COMMIT
-chown -R root:root .
-find -L .  -perm /111 -a \! -perm 755 -a -exec chmod 755 {} + -o \
-        \! -perm /111 -a \! -perm 644 -a -exec chmod 644 {} +
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
 
 PKGMAN1=$PKG/usr/man/man1
 PKGBIN=$PKG/usr/bin
@@ -71,7 +70,7 @@ echo 'extern void gwb_dprintf(char *format, ...);' >> gwbasic.h
 patch -p1 < $CWD/restore_untested.diff
 
 # 20250223 bkw: 'make install' is broken, don't use.
-sed -i "/^CFLAGS/s,-g,$SLKCFLAGS," Makefile
+sed -i "/^CFLAGS/s,-g,$SLKCFLAGS -std=gnu89," Makefile
 make
 install -s \
   trs80ascii msxascii gwascii cpmascii cocoascii drascii trsm4ascii \
