@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20261231 bkw: fix -current build.
 # 20261018 bkw: update for v2.51+20250913_acfe111. upstream moved
 # to codeberg. add git2tarxz.sh.
 
@@ -48,6 +49,7 @@ elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
 else
   SLKCFLAGS="$OPT"
 fi
+SLKCFLAGS+=" -std=gnu99"
 
 set -e
 
