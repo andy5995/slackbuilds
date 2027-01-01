@@ -13,10 +13,10 @@ all modern Linux kernels and BSD systems (FreeBSD, NetBSD, OpenBSD,
 Darwin).
 
 After installing the package, the full documentation is available
-as HTML at:
-
-  /usr/doc/direvent-$VERSION/manual/index.html
-
-...or as a PDF:
+as a PDF at:
 
   /usr/doc/direvent-$VERSION/manual/direvent.pdf
+
+...or as a GNU info file:
+
+  $ info direvent

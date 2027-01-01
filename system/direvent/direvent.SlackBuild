@@ -23,6 +23,10 @@
 #  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 #  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# 20270101 bkw, BUILD=2:
+# - fix -current build.
+# - tame the doc dir (too many formats).
+
 # 20261210 bkw:
 # This is too useful to let it be deleted repo for being unmaintained.
 # - take over maintenance.
@@ -36,7 +40,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=direvent
 VERSION=${VERSION:-5.5}
-BUILD=${BUILD:-1}
+BUILD=${BUILD:-2}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -94,7 +98,12 @@ CXXFLAGS="$SLKCFLAGS" \
 
 make V=1
 make install-strip DESTDIR=$PKG
-make -C doc manual
+
+# 20270101 bkw: the || true is for -current, where the HTML docs fail
+# to build. I don't see this as a real problem, since the same docs are
+# included as GNU info, PDF, and plain text.
+make -C doc manual || true
+
 gzip -9 $PKG/usr/info/*.info* $PKG/usr/man/man*/*
 rm -f $PKG/usr/info/dir
 
@@ -102,6 +111,22 @@ PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
 mkdir -p $PKGDOC
 cp -a AUTHORS ChangeLog COPYING doc/manual NEWS README THANKS $PKGDOC
 cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
+
+# 20270101 bkw: We don't really need all these extra doc formats.
+# - The .tar.gz one is the .texi source files.
+# - The .dvi.gz is the intermediate form used to create the .pdf.
+# - The .info.gz is already installed in $PKG/usr/info.
+# - The .txt.gz is just a gzipped copy of the .txt one.
+rm -f $PKGDOC/manual/$PRGNAM.{dvi.gz,info.gz,txt.gz,tar.gz}
+
+# 20270101 bkw: put the HTML manual in its own subdir, since it's hard
+# to notice the non-HTML files in the same dir even exist.
+# Note that the HTML manual won't even exist on Slackware 16.0 (see above).
+M=$PKGDOC/manual
+if [ -e $M/index.html ]; then
+  mkdir -p $M/html
+  mv $M/*.html $M/html
+fi
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
