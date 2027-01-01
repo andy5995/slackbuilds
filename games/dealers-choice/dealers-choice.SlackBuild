@@ -25,7 +25,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=dealers-choice
-VERSION=${VERSION:-0.0.15}
+VERSION=${VERSION:-0.0.16}
 SOURCEARCHIVE=$PRGNAM-$VERSION.tar.xz
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
@@ -94,10 +94,9 @@ cd build
     -Ddocdir=/usr/doc/$PRGNAM-$VERSION
   meson compile
   meson install --destdir $PKG
-  # Opt-in test run (TEST=yes). --setup One_pass runs each looping test a
-  # single time; results are saved into the package's doc dir.
+  # Opt-in test run (TEST=yes); results are saved into the package's doc dir.
   if [ "$TEST" = "yes" ]; then
-    meson test --setup One_pass | tee \
+    meson test | tee \
       $PKG/usr/doc/$PRGNAM-$VERSION/test_results.txt
   fi
 cd ..

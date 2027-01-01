@@ -7,6 +7,11 @@ Requires (all from SlackBuilds.org): canfigger, pcg-c, and protobuf-c.
 canfigger homepage: https://github.com/andy5995/canfigger
 
 Build options:
-  TEST=yes   Run the test suite once during the build (via the One_pass
-             meson setup) and save the results into the package's doc
-             dir as test_results.txt. Default: no.
+  TEST=yes   Run the test suite during the build and save the results
+             in the package's doc dir as test_results.txt. Default: no.
+
+AI ASSISTANCE:
+Upstream is LLM-assisted, and relies heavily on its test suite, static
+analysis tools and play testing to check quality. This SlackBuild is
+also LLM-assisted. The maintainer tested it and takes full
+responsibility for the submitted files.
