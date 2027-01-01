@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20270101 bkw: fix -current build.
 # 20260730 bkw: update for v4.11_10.
 # 20240813 bkw: update for v4.11_9, which doesn't actually change
 # anything except the Debian packaging (doesn't affect us). Updating
@@ -56,6 +57,7 @@ elif [ "$ARCH" = "x86_64" ]; then
 else
   SLKCFLAGS="-O2"
 fi
+SLKCFLAGS+=" -std=gnu99"
 
 set -e
 
@@ -66,12 +68,12 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $PRGNAM-$SRCVER.orig
-tar xvf $CWD/${PRGNAM}_$SRCVER.orig.tar.?z
+tar xvf $CWD/${PRGNAM}_$SRCVER.orig.tar.?z --no-same-owner
 cd $PRGNAM-$SRCVER.orig
 tar xvf $CWD/${PRGNAM}_$SRCVER-$DEBVER.debian.tar.xz
-chown -R root:root .
-find -L .  -perm /111 -a \! -perm 755 -a -exec chmod 755 {} \+ -o \
-        \! -perm /111 -a \! -perm 644 -a -exec chmod 644 {} \+
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
 
 # Apply all of debian's patches, some of which used to be part of
 # this SlackBuild (upstream likes them, yay!)
@@ -106,11 +108,13 @@ make install DESTDIR=$PKG
 gzip -9 $PKG/usr/man/man1/$PRGNAM.1
 ln -s $PRGNAM.1.gz $PKG/usr/man/man1/lgrep.1.gz
 
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
 cd ..
-mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
-cp -a README* GPL* hello.* debian/changelog $PKG/usr/doc/$PRGNAM-$VERSION
-cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+mkdir -p $PKGDOC
+cp -a README* GPL* hello.* debian/changelog $PKGDOC
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
 
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
 # Japanese-language sections in the HTML docs are in some kind of
 # non-Unicode encoding. lv autodetects it just fine, but nothing else
 # seems to, so use lv itself to convert them to UTF-8. This is helpful
@@ -118,7 +122,7 @@ cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
 # headers to specify the encoding, and UTF-8 is more likely to be
 # autodetected or just guessed at.
 for i in *.html; do
-  $PKG/usr/bin/lv -Ou8 $i > $PKG/usr/doc/$PRGNAM-$VERSION/$i
+  $PKG/usr/bin/lv -Ou8 $i > $PKGDOC/$i
 done
 
 mkdir -p $PKG/install
