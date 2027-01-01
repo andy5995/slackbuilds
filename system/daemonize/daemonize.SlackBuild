@@ -14,6 +14,7 @@
 # consider this to be licensed under the WTFPL.
 # See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20270101 bkw: fix -current build.
 # 20261211 bkw:
 # - take over maintenance. I've actually used this for local scripts.
 # - update for v1.7.8.
@@ -53,6 +54,7 @@ elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
 else
   SLKCFLAGS="-O2"
 fi
+SLKCFLAGS+=" -std=gnu89"
 
 set -e
 
