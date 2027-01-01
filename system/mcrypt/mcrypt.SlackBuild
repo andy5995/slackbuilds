@@ -25,6 +25,7 @@
 # NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# 20270101 bkw: fix -current build.
 # 20261213 bkw, BUILD=3:
 # - take over maintenance. too useful to let it expire.
 # - remove useless INSTALL and ABOUT-NLS from doc dir.
@@ -64,6 +65,7 @@ else
   SLKCFLAGS="-O2"
   LIBDIRSUFFIX=""
 fi
+SLKCFLAGS+=" -std=gnu89"
 
 set -e
 
