@@ -11,6 +11,7 @@
 # pages as "fdclone", not "fd", because SBo already has an "fd". I
 # also don't see the point of the stub fdsh man page.
 
+# 20270101 bkw: fix -current build.
 # 20260811 bkw: upstream went away, switch to Debian tarball.
 # 20210826 bkw: BUILD=2
 # - include missing ToAdmin doc file
@@ -44,11 +45,9 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-elif [ "$ARCH" = "x86_64" ]; then
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
 else
   SLKCFLAGS="-O2"
@@ -73,6 +72,7 @@ find . ! -type l    -a \( \
 # Makefile from stripping the binary, since that's what we want.
 patch -p1 < $CWD/01_previous_changes.patch
 patch -p1 < $CWD/30_makefilein_setting.patch
+patch -p1 < $CWD/40_Fix_GCC-14_FTBFS_Closes_1074949.patch
 
 # Set the default pager & editor to things that actually exist on
 # Slackware. The user's EDITOR and PAGER will override these, or they

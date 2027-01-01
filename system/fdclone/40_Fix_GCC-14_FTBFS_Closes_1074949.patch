@@ -1,0 +1,44 @@
+From: =?utf-8?b?0L3QsNCx?= <nabijaczleweli@nabijaczleweli.xyz>
+Date: Thu, 30 Jan 2025 08:06:23 +0100
+Subject: Fix GCC-14 FTBFS (Closes: #1074949)
+
+--- fdclone-3.01j.orig/Configur
++++ fdclone-3.01j/Configur
+@@ -726,13 +726,7 @@ fi
+ if isexist "setvbuf(0,0,0,0)" stdio; then
+ 	echo "#define	USESETVBUF"
+ fi
+-if inheader "int.*[^a-zA-Z0-9_]signal[^a-zA-Z0-9_]" signal; then
+-	echo "#define	SIGARGINT"
+-fi
+-if inheader "[^a-zA-Z0-9_]signal([^a-zA-Z0-9_].*\(|\()[ (]*int[ ),].*\) *;" \
+-signal; then
+ 	echo "#define	SIGFNCINT"
+-fi
+ if isexist "strerror(0)" string; then
+ 	echo "#define	USESTRERROR"
+ fi
+--- fdclone-3.01j.orig/Configur
++++ fdclone-3.01j/Configur
+@@ -633,9 +633,6 @@ fi
+ if isexist "setenv(0,0,0)"; then
+ 	echo "#define	USESETENV"
+ fi
+-if noexist "select(0,0,0,0,0)"; then
+-	echo "#define	NOSELECT"
+-fi
+ if noexist "vsprintf(0,0,0)" "stdio varargs" \
+ && noexist "vsprintf(0,0,0)" "stdio stdarg"; then
+ 	echo "#define	NOVSPRINTF"
+--- fdclone-3.01j.orig/Configur
++++ fdclone-3.01j/Configur
+@@ -647,9 +647,7 @@ fi
+ if noexist "getcwd(0,0)"; then
+ 	echo "#define	USEGETWD"
+ fi
+-if inheader "[^a-zA-Z0-9_]ioctl([^,]*, *unsigned long *,.*) *;" sys/ioctl; then
+ 	echo "#define	ULONGIOCTL"
+-fi
+ if noexist "ftruncate(0,0)"; then
+ 	echo "#define	NOFTRUNCATE"
+ fi
