@@ -3,7 +3,7 @@
 # Slackware build script for mod_perl
 
 # Copyright 2007-2012 Heinz Wiesinger, Amsterdam, The Netherlands
-# Copyright 2016-2026 Willy Sudiarto Raharjo <willysr@slackbuilds.org>
+# Copyright 2016-2027 Willy Sudiarto Raharjo <willysr@slackbuilds.org>
 # All rights reserved.
 #
 # Redistribution and use of this script, with or without modification, is
@@ -26,7 +26,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=mod_perl
-VERSION=${VERSION:-2.0.14}
+VERSION=${VERSION:-2.0.15}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
