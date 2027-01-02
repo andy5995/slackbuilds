@@ -1,3 +1,715 @@
+Sat Jan  2 15:01:55 UTC 2027
+academic/WolframEngine: Removed (orphaned >= 120 days).
+academic/WordNet: Fix -current build.
+academic/chartgeany: Removed (orphaned >= 120 days).
+academic/colin: Removed (orphaned >= 120 days).
+academic/free42: Updated for version 3.5.7
+academic/gwyddion: Updated for version 2.72.
+academic/louvain-community: Removed (orphaned >= 120 days).
+academic/plus42: Updated for version 1.5.7
+academic/tessera-grid: Updated HOMEPAGE & DOWNLOAD urls
+academic/tuxmath: Removed (orphaned >= 120 days).
+accessibility/flite: Fix -current build.
+accessibility/unclutter: Fix -current build.
+accessibility/wl-kbptr: Added (Wayland Keyboard Pointer).
+accessibility/ydotool: Fix -current build.
+audio/amSynth: Updated for version 2.0.1.
+audio/apulse: Fix -current build.
+audio/audioconvert: Removed (orphaned >= 120 days).
+audio/dopamine-bin: Updated for version 3.0.14
+audio/guitarix: Fix -current build.
+audio/gvolwheel: Removed (orphaned >= 120 days).
+audio/hydrogen: Fix -current build.
+audio/jack-keyboard: Fix -current build.
+audio/jack-rack: Fix -current build.
+audio/jack1: Fix -current build.
+audio/jack: Fix -current build.
+audio/kradio: Removed (orphaned >= 120 days).
+audio/mhwaveedit: Fix -current build.
+audio/mp3splt-gtk: Fix -current build.
+audio/mp3splt: Align to new template.
+audio/nas: Removed (orphaned >= 120 days).
+audio/qpwgraph: Updated for version 1.1.0
+audio/retrovol: Removed (orphaned >= 120 days).
+audio/rubyripper: Removed (orphaned >= 120 days).
+audio/streamripper: Fix -current build.
+audio/streamripper: Updated for version 1.68.0, new maintainer.
+audio/unsf: Fix -current build.
+audio/wmusic-xmms: Fix -current build.
+audio/xcfa: Removed (orphaned >= 120 days).
+audio/xforge: Removed (orphaned >= 120 days).
+audio/xmms-ladspa: Fix -current build.
+audio/xmms-shn: Fix -current build.
+desktop/ClamAV-GUI: Updated for version 1.5.2
+desktop/ClipboardViewer: Removed (orphaned >= 120 days).
+desktop/TriliumNotes: Updated for version 0.109.0.
+desktop/Xfce-Theme-Manager: Removed (orphaned >= 120 days).
+desktop/cmatrix: Fix -current build.
+desktop/compiz-boxmenu: Removed (orphaned >= 120 days).
+desktop/durden: Removed (orphaned >= 120 days).
+desktop/dwl: Removed (orphaned >= 120 days).
+desktop/echinus: Fix -current build.
+desktop/engrampa: Updated for version 1.28.7.
+desktop/hikari: Removed (orphaned >= 120 days).
+desktop/hushboard: Removed (orphaned >= 120 days).
+desktop/hyprland-bin: Removed (orphaned >= 120 days).
+desktop/leftwm: Removed (orphaned >= 120 days).
+desktop/lfm: Removed (orphaned >= 120 days).
+desktop/mate-desktop: Updated for version 1.28.3.
+desktop/mate-panel: Updated DOWNLOAD.
+desktop/mozo: Updated DOWNLOAD.
+desktop/qtpass: Updated for version 1.8.6.
+desktop/rofi-lbonn-wayland: Removed (orphaned >= 120 days).
+desktop/s1kls: Removed (orphaned >= 120 days).
+desktop/salmon: Fix -current build.
+desktop/sgsearch: Removed (orphaned >= 120 days).
+desktop/somebar: Removed (orphaned >= 120 days).
+desktop/wbar: Removed (orphaned >= 120 days).
+desktop/wbg: Removed (orphaned >= 120 days).
+desktop/wmdate: New maintainer.
+desktop/wmix: Fix -current build.
+desktop/wmmand: Fix -current build.
+desktop/wmmand: Fix -current build.
+desktop/wmmixer: Updated for version 1.9, new maintainer, use ALSA.
+desktop/wmphoto+: Fix -current build.
+desktop/wmphoto+: Updated for version 1.1.1, new maintainer.
+desktop/wmweather+: Fix -current build.
+desktop/xonclock: Removed (orphaned >= 120 days).
+desktop/xtitle: Removed (orphaned >= 120 days).
+desktop/yambar: Updated for version 1.11.0 + new maintainer
+development/HeidiSQL: Added option for Qt5.
+development/Kiro: Updated for version 1.7.124.
+development/acc: Fix -current build.
+development/acme: Fix -current build.
+development/antigravity-cli: Updated for version 1.6.4
+development/antigravity: Updated for version 2.43.1
+development/arcan: Removed (orphaned >= 120 days).
+development/as31: Fix -current build.
+development/avr-gdb: Updated for version 18.1.
+development/aws-cdk: Updated for version 2.1153.0.
+development/beav: Fix -current build.
+development/cgdb: Fix -current build.
+development/cppcms: Updated for version 2.0.3.
+development/csmith: Fix -current build.
+development/dhex: Fix -current build.
+development/dis6502: Fix -current build.
+development/dkms: Updated for version 3.5.3
+development/eisl: Updated for version 5.96
+development/electron-bin: Updated for version 45.8.3
+development/ex-vi: Fix -current build.
+development/focal: Fix -current build.
+development/fpc-mingw-w64: Updated for version 3.2.4.
+development/frobtads: Fix -current build.
+development/gcli: Updated for version 2.14.1.
+development/gitlab-cli: Updated for version 1.141.0.
+development/glm: Fix -current build.
+development/golangci-lint: Updated for version 2.16.0.
+development/gopls: Updated for version 0.25.0.
+development/hadolint-bin: Updated for version 2.20.0.
+development/hb-pilot: Acknowledge AI assistance.
+development/hexe: Fix -current build.
+development/hexer: Fix -current build.
+development/jeex: Fix -current build.
+development/julius: Removed (orphaned >= 120 days).
+development/jupyter-ipywidgets: Removed (orphaned >= 120 days).
+development/jupyter-widgetsnbextension: Removed (orph>=120).
+development/lazygit: Updated for version 0.69.0
+development/ldc: Removed (orphaned >= 120 days).
+development/ldns: Removed (orphaned >= 120 days).
+development/leiningen: Removed (orphaned >= 120 days).
+development/lua-language-server: Updated for version 3.19.4.
+development/md2roff: Fix -current and patched 15.0 build.
+development/mingw-w64-binutils: Updated for version 2.47.
+development/minimal-basic: Fix -current 15.0 build.
+development/mosml: Removed (orphaned >= 120 days).
+development/msbasic2ascii: Fix -current build.
+development/nchexedit: Updated for version 0.9.7_7.3.
+development/notepadnext: Removed (orphaned >= 120 days).
+development/opencomal: Fix -current build.
+development/osmo-sdr: Removed (orphaned >= 120 days).
+development/pnpm: Updated for version 12.30.1.
+development/prek: Updated for version 0.6.2.
+development/premake5: Removed (orphaned >= 120 days).
+development/rgbds: Updated for version 1.0.5.
+development/rmac: Fix -current build.
+development/roswell: Removed (orphaned >= 120 days).
+development/rustup: Updated for version 1.29.4.
+development/tenv: Updated for version 4.18.0.
+development/terraform-ls: Updated for version 0.39.1.
+development/tflint: Updated for version 0.66.0.
+development/typos-lsp: Updated for version 0.1.59.
+development/typos: Updated for version 1.54.0.
+development/typos: Updated for version 1.54.1.
+development/vif: Fix -current build.
+development/xmlcopyeditor: Removed (orphaned >= 120 days).
+development/xvi: Fix -current build.
+development/zizmor: Updated for version 1.34.0.
+development/zmac: Fix -current build.
+games/Cemu: Fixed for version 2.6.
+games/ace: Fix -current build.
+games/circuslinux: Fix -current build.
+games/doomsday: Fix -current build.
+games/easyrpg-player: Updated for version 0.8.2
+games/fceux: Updated for version 2.8.1.
+games/fheroes2: Updated for version 1.1.19.
+games/fizmo: Fix -current build.
+games/freeblocks: Fix -current build.
+games/gtetrinet: Fix -current build.
+games/gzdoom: Fix -current build.
+games/hb-olbers: Acknowledge AI assistance.
+games/higan: Fix -current build.
+games/jzintv: Fix -current build.
+games/koules: Fix -current build.
+games/larn: Orphaned by maintainer.
+games/lmpc: Fix -current build.
+games/loresmith: Added (Interactive fiction authoring suite).
+games/mgba: Updated for version 0.11.0.
+games/micropolis: Fix -current build.
+games/paranoia: Fix -current build.
+games/penguin-command: Fix -current build.
+games/pgn-extract: Removed (orphaned >= 120 days).
+games/pom1: Fix -current build.
+games/ppsspp: Updated for version 2.0.2.
+games/prboom-plus: Fix -current build.
+games/principia: Updated for version 2026.12.18.
+games/qtads: Fix -current build.
+games/rocksndiamonds: Updated for version 4.4.3.0.
+games/rott: Fix -current build.
+games/smc: Fix -current build.
+games/snes9x: Fix -current build.
+games/srb2: Fix -current build.
+games/ufoai: Fix uforadiant segfault (thanks to Enrique Felix).
+games/vbam: Fix -current build.
+games/vkBasalt: Removed (orphaned >= 120 days).
+games/xbill: Fix -current build.
+games/xtetris: Fix -current build.
+games/yae: Fix -current build.
+games/yamagi-quake2: Updated for version 8.81.
+games/zdbsp: Fix -current build.
+games/ztools: Fix -current build.
+graphics/HotShots: Removed (orphaned >= 120 days).
+graphics/blockbench: Removed (orphaned >= 120 days).
+graphics/cam: Fix -current build.
+graphics/exiftags: Updated for version 1.02, new maintainer.
+graphics/fbpic: Removed (orphaned >= 120 days).
+graphics/gpicview: Fix build for -current, add GTK3 support.
+graphics/maim: Fix -current build.
+graphics/meh: Fix -current build.
+graphics/mozjpeg: Fix -current build.
+graphics/qcomicbook: Fix -current build.
+graphics/ralcgm: Fix -current build.
+graphics/renderdoc: Updated for version 1.32
+graphics/xcf-pixbuf-loader: Fix -current build.
+graphics/xli: Fix -current build.
+graphics/xzgv: Fix -current build.
+graphics/yagf: Removed (orphaned >= 120 days).
+ham/CubicSDR: Removed (orphaned >= 120 days).
+ham/SDRPlay: Removed (orphaned >= 120 days).
+ham/SoapyRemote: Removed (orphaned >= 120 days).
+ham/SoapySDRPlay: Removed (orphaned >= 120 days).
+ham/fldigi: Updated DOWNLOAD.
+ham/jtdx: Removed (orphaned >= 120 days).
+ham/jtdxhamlib: Removed (orphaned >= 120 days).
+ham/qt-dab: Removed (orphaned >= 120 days).
+haskell/cabal-install: Updated for version 3.18.2.0 (+new maint).
+haskell/haskell-Diff: Removed (lib w/no dependees).
+haskell/haskell-Glob: Removed (lib w/no dependees).
+haskell/haskell-HTTP: Removed (lib w/no dependees).
+haskell/haskell-HUnit: Removed (lib w/no dependees).
+haskell/haskell-HsYAML: Removed (lib w/no dependees).
+haskell/haskell-JuicyPixels: Removed (lib w/no dependees).
+haskell/haskell-OneTuple: Removed (lib w/no dependees).
+haskell/haskell-QuickCheck: Removed (lib w/no dependees).
+haskell/haskell-SHA: Removed (lib w/no dependees).
+haskell/haskell-ShellCheck: Updated for version 0.12.0.
+haskell/haskell-StateVar: Removed (lib w/no dependees).
+haskell/haskell-aeson-pretty: Removed (lib w/no dependees).
+haskell/haskell-aeson: Removed (lib w/no dependees).
+haskell/haskell-ansi-terminal: Removed (lib w/no dependees).
+haskell/haskell-appar: Removed (lib w/no dependees).
+haskell/haskell-asn1-encoding: Removed (lib w/no dependees).
+haskell/haskell-asn1-parse: Removed (lib w/no dependees).
+haskell/haskell-asn1-types: Removed (lib w/no dependees).
+haskell/haskell-assoc: Removed (lib w/no dependees).
+haskell/haskell-async: Removed (lib w/no dependees).
+haskell/haskell-attoparsec: Removed (lib w/no dependees).
+haskell/haskell-base-compat-batteries: Removed (lib w/no dependees).
+haskell/haskell-base-compat: Removed (lib w/no dependees).
+haskell/haskell-base-orphans: Removed (lib w/no dependees).
+haskell/haskell-base16-bytestring: Removed (lib w/no dependees).
+haskell/haskell-base64-bytestring: Removed (lib w/no dependees).
+haskell/haskell-basement: Removed (lib w/no dependees).
+haskell/haskell-bifunctors: Removed (lib w/no dependees).
+haskell/haskell-bitarray: Removed (lib w/no dependees).
+haskell/haskell-blaze-builder: Removed (lib w/no dependees).
+haskell/haskell-blaze-html: Removed (lib w/no dependees).
+haskell/haskell-blaze-markup: Removed (lib w/no dependees).
+haskell/haskell-byteable: Removed (lib w/no dependees).
+haskell/haskell-byteorder: Removed (lib w/no dependees).
+haskell/haskell-cabal-doctest: Removed (lib w/no dependees).
+haskell/haskell-call-stack: Removed (lib w/no dependees).
+haskell/haskell-case-insensitive: Removed (lib w/no dependees).
+haskell/haskell-cereal: Removed (lib w/no dependees).
+haskell/haskell-cipher-aes: Removed (lib w/no dependees).
+haskell/haskell-cipher-des: Removed (lib w/no dependees).
+haskell/haskell-cipher-rc4: Removed (lib w/no dependees).
+haskell/haskell-citeproc: Removed (lib w/no dependees).
+haskell/haskell-cmark-gfm: Removed (lib w/no dependees).
+haskell/haskell-cmark: Removed (lib w/no dependees).
+haskell/haskell-cmdargs: Removed (lib w/no dependees).
+haskell/haskell-colour: Removed (lib w/no dependees).
+haskell/haskell-commonmark-extensions: Removed (lib w/no dependees).
+haskell/haskell-commonmark-pandoc: Removed (lib w/no dependees).
+haskell/haskell-commonmark: Removed (lib w/no dependees).
+haskell/haskell-comonad: Removed (lib w/no dependees).
+haskell/haskell-conduit-extra: Removed (lib w/no dependees).
+haskell/haskell-conduit: Removed (lib w/no dependees).
+haskell/haskell-connection: Removed (lib w/no dependees).
+haskell/haskell-contravariant: Removed (lib w/no dependees).
+haskell/haskell-cookie: Removed (lib w/no dependees).
+haskell/haskell-crypto-cipher-types: Removed (lib w/no dependees).
+haskell/haskell-crypto-numbers: Removed (lib w/no dependees).
+haskell/haskell-crypto-pubkey-types: Removed (lib w/no dependees).
+haskell/haskell-crypto-pubkey: Removed (lib w/no dependees).
+haskell/haskell-crypto-random: Removed (lib w/no dependees).
+haskell/haskell-cryptohash: Removed (lib w/no dependees).
+haskell/haskell-cryptonite: Removed (lib w/no dependees).
+haskell/haskell-data-default-class: Removed (lib w/no dependees).
+haskell/haskell-data-default-instances-base: Removed (lib w/no dependees).
+haskell/haskell-data-default-instances-containers: Removed (lib w/no dependees).
+haskell/haskell-data-default-instances-dlist: Removed (lib w/no dependees).
+haskell/haskell-data-default-instances-old-locale: Removed (lib w/no dependees).
+haskell/haskell-data-default: Removed (lib w/no dependees).
+haskell/haskell-data-fix: Removed (lib w/no dependees).
+haskell/haskell-deepseq-generics: Removed (lib w/no dependees).
+haskell/haskell-digest: Removed (lib w/no dependees).
+haskell/haskell-distributive: Removed (lib w/no dependees).
+haskell/haskell-dlist: Removed (lib w/no dependees).
+haskell/haskell-doclayout: Removed (lib w/no dependees).
+haskell/haskell-doctemplates: Removed (lib w/no dependees).
+haskell/haskell-emojis: Removed (lib w/no dependees).
+haskell/haskell-enclosed-exceptions: Removed (lib w/no dependees).
+haskell/haskell-erf: Removed (lib w/no dependees).
+haskell/haskell-errors: Removed (lib w/no dependees).
+haskell/haskell-extensible-exceptions: Removed (lib w/no dependees).
+haskell/haskell-fail: Removed (lib w/no dependees).
+haskell/haskell-fgl: Removed (lib w/no dependees).
+haskell/haskell-file-embed: Removed (lib w/no dependees).
+haskell/haskell-filemanip: Removed (lib w/no dependees).
+haskell/haskell-foundation: Removed (lib w/no dependees).
+haskell/haskell-generic-deriving: Removed (lib w/no dependees).
+haskell/haskell-haddock-library: Removed (lib w/no dependees).
+haskell/haskell-hashable: Removed (lib w/no dependees).
+haskell/haskell-highlighting-kate: Removed (lib w/no dependees).
+haskell/haskell-hourglass: Removed (lib w/no dependees).
+haskell/haskell-hslua-aeson: Removed (lib w/no dependees).
+haskell/haskell-hslua-classes: Removed (lib w/no dependees).
+haskell/haskell-hslua-core: Removed (lib w/no dependees).
+haskell/haskell-hslua-marshalling: Removed (lib w/no dependees).
+haskell/haskell-hslua-module-path: Removed (lib w/no dependees).
+haskell/haskell-hslua-module-system: Removed (lib w/no dependees).
+haskell/haskell-hslua-module-text: Removed (lib w/no dependees).
+haskell/haskell-hslua-module-version: Removed (lib w/no dependees).
+haskell/haskell-hslua-objectorientation: Removed (lib w/no dependees).
+haskell/haskell-hslua-packaging: Removed (lib w/no dependees).
+haskell/haskell-hslua: Removed (lib w/no dependees).
+haskell/haskell-http-client-tls: Removed (lib w/no dependees).
+haskell/haskell-http-client: Removed (lib w/no dependees).
+haskell/haskell-http-types: Removed (lib w/no dependees).
+haskell/haskell-hxt-charproperties: Removed (lib w/no dependees).
+haskell/haskell-hxt-regex-xmlschema: Removed (lib w/no dependees).
+haskell/haskell-hxt-unicode: Removed (lib w/no dependees).
+haskell/haskell-hxt: Removed (lib w/no dependees).
+haskell/haskell-idna: Removed (lib w/no dependees).
+haskell/haskell-indexed-traversable-instances: Removed (lib w/no dependees).
+haskell/haskell-indexed-traversable: Removed (lib w/no dependees).
+haskell/haskell-integer-logarithms: Removed (lib w/no dependees).
+haskell/haskell-iproute: Removed (lib w/no dependees).
+haskell/haskell-ipynb: Removed (lib w/no dependees).
+haskell/haskell-jira-wiki-markup: Removed (lib w/no dependees).
+haskell/haskell-json: Removed (lib w/no dependees).
+haskell/haskell-lexer: Removed (lib w/no dependees).
+haskell/haskell-libyaml: Removed (lib w/no dependees).
+haskell/haskell-lifted-base: Removed (lib w/no dependees).
+haskell/haskell-lpeg: Removed (lib w/no dependees).
+haskell/haskell-lua: Removed (lib w/no dependees).
+haskell/haskell-memory: Removed (lib w/no dependees).
+haskell/haskell-microlens-mtl: Removed (lib w/no dependees).
+haskell/haskell-microlens: Removed (lib w/no dependees).
+haskell/haskell-mime-types: Removed (lib w/no dependees).
+haskell/haskell-mmap: Removed (lib w/no dependees).
+haskell/haskell-mmorph: Removed (lib w/no dependees).
+haskell/haskell-monad-control: Removed (lib w/no dependees).
+haskell/haskell-mono-traversable: Removed (lib w/no dependees).
+haskell/haskell-nats: Removed (lib w/no dependees).
+haskell/haskell-network-bsd: Removed (lib w/no dependees).
+haskell/haskell-network-uri: Removed (lib w/no dependees).
+haskell/haskell-network: Removed (lib w/no dependees).
+haskell/haskell-old-locale: Removed (lib w/no dependees).
+haskell/haskell-pandoc-lua-marshal: Removed (lib w/no dependees).
+haskell/haskell-pandoc-types: Removed (lib w/no dependees).
+haskell/haskell-pem: Removed (lib w/no dependees).
+haskell/haskell-pretty-show: Removed (lib w/no dependees).
+haskell/haskell-primitive: Removed (lib w/no dependees).
+haskell/haskell-publicsuffixlist: Removed (lib w/no dependees).
+haskell/haskell-punycode: Removed (lib w/no dependees).
+haskell/haskell-random: Removed (lib w/no dependees).
+haskell/haskell-regex-base: Removed (lib w/no dependees).
+haskell/haskell-regex-pcre-builtin: Removed (lib w/no dependees).
+haskell/haskell-regex-pcre: Removed (lib w/no dependees).
+haskell/haskell-regex-tdfa: Removed (lib w/no dependees).
+haskell/haskell-resourcet: Removed (lib w/no dependees).
+haskell/haskell-safe: Removed (lib w/no dependees).
+haskell/haskell-scientific: Removed (lib w/no dependees).
+haskell/haskell-securemem: Removed (lib w/no dependees).
+haskell/haskell-semialign: Removed (lib w/no dependees).
+haskell/haskell-semigroupoids: Removed (lib w/no dependees).
+haskell/haskell-semigroups: Removed (lib w/no dependees).
+haskell/haskell-skylighting-core: Removed (lib w/no dependees).
+haskell/haskell-skylighting: Removed (lib w/no dependees).
+haskell/haskell-socks: Removed (lib w/no dependees).
+haskell/haskell-split: Removed (lib w/no dependees).
+haskell/haskell-splitmix: Removed (lib w/no dependees).
+haskell/haskell-streaming-commons: Removed (lib w/no dependees).
+haskell/haskell-strict: Removed (lib w/no dependees).
+haskell/haskell-stringprep: Removed (lib w/no dependees).
+haskell/haskell-syb: Removed (lib w/no dependees).
+haskell/haskell-tagged: Removed (lib w/no dependees).
+haskell/haskell-tagsoup: Removed (lib w/no dependees).
+haskell/haskell-temporary: Removed (lib w/no dependees).
+haskell/haskell-texmath: Removed (lib w/no dependees).
+haskell/haskell-text-conversions: Removed (lib w/no dependees).
+haskell/haskell-text-icu: Removed (lib w/no dependees).
+haskell/haskell-text-short: Removed (lib w/no dependees).
+haskell/haskell-tf-random: Removed (lib w/no dependees).
+haskell/haskell-th-abstraction: Removed (lib w/no dependees).
+haskell/haskell-th-compat: Removed (lib w/no dependees).
+haskell/haskell-th-lift-instances: Removed (lib w/no dependees).
+haskell/haskell-th-lift: Removed (lib w/no dependees).
+haskell/haskell-these: Removed (lib w/no dependees).
+haskell/haskell-time-compat: Removed (lib w/no dependees).
+haskell/haskell-time-locale-compat: Removed (lib w/no dependees).
+haskell/haskell-tls: Removed (lib w/no dependees).
+haskell/haskell-transformers-base: Removed (lib w/no dependees).
+haskell/haskell-transformers-compat: Removed (lib w/no dependees).
+haskell/haskell-type-equality: Removed (lib w/no dependees).
+haskell/haskell-typed-process: Removed (lib w/no dependees).
+haskell/haskell-unicode-collation: Removed (lib w/no dependees).
+haskell/haskell-unicode-transforms: Removed (lib w/no dependees).
+haskell/haskell-uniplate: Removed (lib w/no dependees).
+haskell/haskell-unix-compat: Removed (lib w/no dependees).
+haskell/haskell-unliftio-core: Removed (lib w/no dependees).
+haskell/haskell-unordered-containers: Removed (lib w/no dependees).
+haskell/haskell-utf8-string: Removed (lib w/no dependees).
+haskell/haskell-uuid-types: Removed (lib w/no dependees).
+haskell/haskell-vector-algorithms: Removed (lib w/no dependees).
+haskell/haskell-vector: Removed (lib w/no dependees).
+haskell/haskell-void: Removed (lib w/no dependees).
+haskell/haskell-witherable: Removed (lib w/no dependees).
+haskell/haskell-x509-store: Removed (lib w/no dependees).
+haskell/haskell-x509-system: Removed (lib w/no dependees).
+haskell/haskell-x509-validation: Removed (lib w/no dependees).
+haskell/haskell-x509: Removed (lib w/no dependees).
+haskell/haskell-xml-conduit: Removed (lib w/no dependees).
+haskell/haskell-xml-types: Removed (lib w/no dependees).
+haskell/haskell-xml: Removed (lib w/no dependees).
+haskell/haskell-yaml: Removed (lib w/no dependees).
+haskell/haskell-zip-archive: Removed (lib w/no dependees).
+haskell/haskell-zlib: Removed (lib w/no dependees).
+libraries/GtkD: Removed (orphaned >= 120 days).
+libraries/LucenePlusPlus: Updated for version 3.0.10.
+libraries/allegro4: Fix -current build.
+libraries/argtable: Fix -current build.
+libraries/canfigger: Updated for version 0.3.3.
+libraries/ftgl: Fix -current build.
+libraries/glktermw: Fix -current build.
+libraries/gwenhywfar: Updated for version 5.14.6.
+libraries/json-parser: Updated for version 1.1.1.
+libraries/libdispatch: Updated for version 6.4.4.
+libraries/libdivecomputer: Removed (orphaned >= 120 days).
+libraries/libfishsound: Fix -current build.
+libraries/libicns: Fix -current build.
+libraries/libinklevel: Removed (orphaned >= 120 days).
+libraries/liblcf: Updated for version 0.8.2
+libraries/libmp3splt: Fix -current build.
+libraries/libmseed: Updated for version 3.6.0.
+libraries/liboauth: Aligned with SBo template
+libraries/liborocos-kdl: Removed (orphaned >= 120 days).
+libraries/libosmo-dsp: Removed (orphaned, lib w/no dependees).
+libraries/libotf: Removed (orphaned >= 120 days).
+libraries/libpathrs: Added (Safe APIs for path traversal).
+libraries/libpqxx: Removed (orphaned >= 120 days).
+libraries/libpst: Fix -current build.
+libraries/libqxt: Removed (orphaned >= 120 days).
+libraries/libsieve: Removed (orphaned >= 120 days).
+libraries/libsmf: Fix download (again).
+libraries/libtecla: Removed (orphaned >= 120 days).
+libraries/libucl: Removed (orphaned >= 120 days).
+libraries/libxls: Updated for version 1.6.4, new maintainer.
+libraries/libxlsxwriter: Removed (orphaned >= 120 days).
+libraries/libxmlb: Updated for version 0.3.30.
+libraries/lockdev: Removed (orphaned >= 120 days).
+libraries/oath-toolkit: Updated for version 2.6.16.
+libraries/pyPEG2: Removed (orphaned >= 120 days).
+libraries/qt6: Updated for version 6.8.6.
+libraries/soil: Removed (orphaned >= 120 days).
+libraries/t4k_common: Removed (orphaned >= 120 days).
+libraries/trader: Removed (orphaned >= 120 days).
+libraries/tree-sitter-yaml: Updated for version 0.8.0
+libraries/xbyak: Removed (orphaned, lib w/no dependees).
+libraries/xview: Removed (useless on 64-bit anyway).
+libraries/zsi: Removed (orphaned, lib w/no dependees).
+misc/bdfresize: Fix -current build.
+misc/cwiid: Updated for version 0.6.91_12, fix -current build.
+misc/dwdiff: Fix download.
+misc/exploitdb: Updated for version 2026_12_28.
+misc/fcitx-mozc: Removed (orphaned >= 120 days).
+misc/heyu: Fix -current build.
+misc/libydpdict: Removed (orphaned, outdated).
+misc/ollama: Updated for version 0.40.26.
+misc/par2cmdline: Updated for version 2.1.0.
+misc/rarcrack: Fix -current build.
+misc/subsurface: Removed (orphaned >= 120 days).
+misc/sutils: Removed (orphaned >= 120 days).
+misc/tegaki-zinnia-japanese: Removed (orphaned >= 120 days).
+misc/txt2tags: Fix -current build.
+misc/uni2ascii: Fix -current build.
+misc/vardadieniai: Added (Display Lithuanian day names).
+misc/wcd: Updated for version 6.0.8.
+misc/xdelta3: Updated for version 3.3.0.
+misc/ydpdict: Removed (orphaned, outdated).
+multimedia/DivFix++: Removed (orphaned >= 120 days).
+multimedia/audiopreview: Removed (orphaned >= 120 days).
+multimedia/glyr: Fix curl breakage.
+multimedia/mtpfs: Fix -current build.
+multimedia/sfnt2woff: New maintainer.
+multimedia/vitunes-mplayer: Fix -current build.
+multimedia/xvst: Removed (orphaned >= 120 days).
+network/AdGuardHome: Updated MD5SUMs.
+network/Electrum-bin: Updated bundled glibc.
+network/atheme: Removed (orphaned >= 120 days).
+network/baikal: Updated for version 0.13.1.
+network/bitchx: Fix -current build.
+network/bsky-desktop-bin: Updated for version 1.3.2
+network/bwm-ng: Updated for version 0.7.1.
+network/cicb: Fix -current build.
+network/dns-zone-check: Added AI ASSISTANCE disclosure
+network/dooble: Updated for version 2026.12.25
+network/elinks: Fix -current build.
+network/emailrelay: Updated for version 2.7.
+network/flvstreamer: Removed (orphaned >= 120 days).
+network/gnirehtet-bin: Removed (orphaned >= 120 days).
+network/hb-sentinel: Acknowledge AI assistance.
+network/i2pd: Updated for version 3.0.0.1.
+network/imapfilter: Updated for version 2.8.7.
+network/irssi-icb: Fix -current build.
+network/jboss-as: Removed (orphaned >= 120 days).
+network/librespeed-cli: Updated for version 1.0.16
+network/lldpd: Updated for version 1.0.23.
+network/newsboat: Updated for version 2.45.1.
+network/newsraft: Updated for version 0.39
+network/oinkmaster: Removed (orphaned >= 120 days).
+network/openconnect-sso: Removed (orphaned >= 120 days).
+network/opensmtpd: Updated for version 8.0.0p0.
+network/pebrot: Removed (orphaned >= 120 days).
+network/persepolis: Removed (orphaned >= 120 days).
+network/pidgin-toobars: Removed (orphaned >= 120 days).
+network/purple-gowhatsapp: Removed (orphaned >= 120 days).
+network/pyNeighborhood: Removed (orphaned >= 120 days).
+network/retroshare: Removed (orphaned >= 120 days).
+network/ripe-atlas-tools: Updated for version 3.4.1.
+network/roundcubemail: Updated for version 1.7.7.
+network/rspamd: Updated for version 4.3.5
+network/rtorrent: Updated for version 0.16.32.
+network/simplex-desktop: Removed (orphaned >= 120 days).
+network/slirp4netns: Updated for version 1.3.8.
+network/smstools3: Removed (orphaned >= 120 days).
+network/telegram: Updated for version 7.6.0.
+network/transmission: Fix -current build.
+network/waterfox: Updated for version 6.7.11
+network/xmrig: Updated for version 6.27.0.
+network/zen-browser: Updated for version 1.28b
+office/atril: Updated for version 1.28.10.
+office/catdoc: New maintainer.
+office/coolreader: Fix -current build.
+office/enpass: Removed (orphaned >= 120 days).
+office/evince-gtk2: Fix -current build.
+office/freemind: Removed (Maintainer request)
+office/hebcal: Updated for version 5.20.2.
+office/jpdfbookmarks: Removed (orphaned >= 120 days).
+office/jsignpdf: Updated for version 3.3.0.
+office/mathtex: Removed (orphaned >= 120 days).
+office/msee: Removed (orphaned >= 120 days).
+office/mytetra: Removed (orphaned >= 120 days).
+office/pandoc: Updated for version 3.8.3.
+office/plover: Removed (orphaned >= 120 days).
+office/qownnotes: Updated for version 27.1.0.
+office/qpdfview: Fix -current build.
+office/sumatrapdf: Added (Multiformat file reader).
+office/text2pdf: Fixed DOWNLOAD URLs.
+office/wink: Orphaned by maintainer.
+office/xmind: Removed (orphaned >= 120 days).
+office/zettlr: Updated for version 4.11.1.
+perl/mod_perl: Updated for version 2.0.15.
+perl/perl-Algorithm-Combinatorics: Removed (orphaned >= 120 days).
+perl/perl-Algorithm-Loops: Removed (orphaned >= 120 days).
+perl/perl-Crypt-SysRandom: Added (Dependency for perl-MIME-Lite).
+perl/perl-CryptX: Updated for version 0.093.
+perl/perl-Email-MIME-ContentType: Updated for version 1.030.
+perl/perl-Email-MIME: Updated for version 1.956.
+perl/perl-Email-Simple: Updated for version 2.221.
+perl/perl-IO-CaptureOutput: Removed (orphaned >= 120 days).
+perl/perl-IO-Interface: Removed (orphaned >= 120 days).
+perl/perl-MIME-Lite: Updated for version 3.040
+perl/perl-MIME-tools: Updated for version 5.524.
+perl/perl-Math-Prime-Util-GMP: Removed (orphaned >= 120 days).
+perl/perl-Math-Prime-Util: Removed (orphaned >= 120 days).
+perl/perl-Module-Build-Tiny: Updated for version 0.054.
+perl/perl-Sidef: Removed (orphaned >= 120 days).
+perl/perl-Unicode-Map8: Fix -current build.
+perl/perl-gtk2: Fix -current build.
+perl/perl-trayicon: Removed (orphaned >= 120 days).
+python/certbot-dns-desec: Added (Lets Encrypt certs for deSEC).
+python/css-parser: Updated for version 1.1.2.
+python/cssutils: Removed (orphaned >= 120 days).
+python/django-sass: Removed (orphaned >= 120 days).
+python/dxfwrite: Removed (orphaned, lib w/no dependees).
+python/euca2ools: Removed (dependency removed).
+python/git-fame: Updated for version 4.2.1.
+python/gnome-python: Removed (orphaned, lib w/no dependees).
+python/hachoir: Removed (orphaned >= 120 days).
+python/jaraco-packaging: Removed (orphaned >= 120 days).
+python/npm: Removed (orphaned >= 120 days).
+python/optional-django: Removed (orphaned >= 120 days).
+python/pathtools3: Removed (orphaned >= 120 days).
+python/pathtools: Removed (orphaned >= 120 days).
+python/pyblake2: Removed (orphaned >= 120 days).
+python/pygpgme: Removed (orphaned >= 120 days).
+python/pyorbit: Removed (orphaned, lib w/no dependees).
+python/pysass: Removed (orphaned >= 120 days).
+python/python-parsedatetime: Update README.
+python/python-parsedatetime: Use python3-setuptools-opt.
+python/python-precis-i18n: Updated for version 1.1.3.
+python/python-sh: Removed (orphaned >= 120 days).
+python/python-unicodedata2: Updated for version 18.0.0.
+python/python-urwid_readline: Removed (orphaned >= 120 days).
+python/python2-daemon: Removed (orphaned, lib w/no dependees).
+python/python2-gattlib: Removed (orphaned, lib w/no dependees).
+python/python2-httplib2: Removed (orphaned >= 120 days).
+python/python2-lockfile: Removed (orphaned, outdated).
+python/python2-memcached: Removed (orphaned, lib w/no dependees).
+python/python2-nuitka: Updated for version 4.5
+python/python2-pbr: Removed (orphaned, outdated).
+python/python2-requestbuilder: Removed (orphaned, lib no dependees).
+python/python2-swiftclient: Removed (orphaned, outdated).
+python/python2-yenc: Removed (orphaned, lib w/no dependees).
+python/python3-bitarray: Updated for version 3.13.1.
+python/python3-jsonlines: Aligned with SBo template
+python/python3-nuitka: Updated for version 4.5
+python/rst-linker: Removed (orphaned >= 120 days).
+python/rst: Removed (orphaned >= 120 days).
+python/simplejson: Removed (orphaned >= 120 days).
+python/tagpy: Removed (orphaned, lib w/no dependees).
+ruby/pastel: Removed (orphaned >= 120 days).
+ruby/ruby-build: Updated for version 20261231.
+ruby/rubygem-mustache: Updated for version 1.1.3.
+ruby/rubygem-pkg-config: Removed (orphaned >= 120 days).
+ruby/tty-color: Removed (orphaned >= 120 days).
+ruby/tty-cursor: Removed (orphaned >= 120 days).
+ruby/tty-reader: Removed (orphaned >= 120 days).
+ruby/tty-screen: Removed (orphaned >= 120 days).
+system/B-em: Updated for version 20261229_22b4513
+system/EightyOnePlus: Updated for version 1.41.000P_20270101_70b4465
+system/android-file-transfer: Added (Android File Transfer).
+system/araby-pixel-font: Added (Arabic font).
+system/arc: Fix -current build.
+system/aterm: Fix -current build.
+system/bicon: Fix -current build.
+system/biew: Fix -current build.
+system/bootterm: Updated for version 0.6.
+system/cbmbasic: Fix -current build.
+system/colorize: Fix -current build.
+system/conky: Updated for version 1.27.3.
+system/containerd: Updated for version 2.4.4.
+system/cyberjack: Removed (orphaned >= 120 days).
+system/daa2iso: Align to new template.
+system/daemonize: Align to new template.
+system/depfinder: Updated for version 2.1
+system/direvent: Fix -current build; clean up docs.
+system/docker-buildx: Updated for version 0.39.1.
+system/docker-cli: Updated for version 29.10.2.
+system/docker: Mention rootlesskit on SBo.
+system/docker: Updated for version 29.10.2.
+system/dos33fsprogs: Fix -current build.
+system/doublecmd-qt5: Updated for version 1.2.13
+system/ds4drv: Removed (orphaned >= 120 days).
+system/etsh: Update homepage/download.
+system/exomizer: Fix -current build.
+system/fd: Updated for version 10.5.2.
+system/fdclone: Fix -current build.
+system/felix: Removed (orphaned >= 120 days).
+system/fsv: Fix -current build.
+system/fwupd: Add version notes.
+system/fzf: Updated for version 0.77.0.
+system/gencfs: Removed (orphaned >= 120 days).
+system/gphotofs: Fix -current build.
+system/ibus-typing-booster: Removed (orphaned >= 120 days).
+system/ink: Removed (orphaned >= 120 days).
+system/isight-firmware-tools: Removed (orphaned >= 120 days).
+system/kegs: Fix -current build.
+system/limine: Updated for version 12.13.0
+system/lv: Fix -current build.
+system/macutils: Fix -current build.
+system/mcrypt: Fix -current build.
+system/mdsort: Added (Mail sorter).
+system/nemo-share: Updated for version 6.8.2.
+system/netdata: Updated for version 2.13.2.
+system/nrg2cue: Use working download.
+system/osquery-bin: Updated for version 5.24.1.
+system/passwordsafe: Updated for version 1.27.0.
+system/pay-respects: Added (Fix CLI mistakes).
+system/pdksh: Fix -current build.
+system/polyglotman: Fix -current build.
+system/pwman: Fix -current build.
+system/pydf: Updated for version 16.
+system/q: Updated for version 58.25
+system/quake-par: Removed (orphaned >= 120 days).
+system/rack-kufi-font: Added (Arabic font).
+system/read-edid: Fix -current build.
+system/renameutils: Fix -current build.
+system/rhash: Updated for version 1.4.7
+system/rootlesskit: Added ("fake root" using user_namespaces).
+system/runc: Build against libpathrs.
+system/runc: Updated for version 1.4.5.
+system/runc: Updated for version 1.6.1.
+system/rxvt: Fix -current build.
+system/sbsigntools: Assume maintainership.
+system/schedtool: Fix -current build.
+system/sff: Updated for version 1.4
+system/silk: Updated for version 2.0.4
+system/skim: Updated for version 6.0.1.
+system/slim: Fix -current build.
+system/squashfuse: Updated for version 0.6.6.
+system/stegseek: Removed (orphaned >= 120 days).
+system/sudosh2: Fix -current build.
+system/sysdig: Removed (orphaned >= 120 days).
+system/ti99sim: Fix -current build.
+system/tilix: Removed (orphaned >= 120 days).
+system/tmsu-bin: Removed (orphaned >= 120 days).
+system/tuptime: Removed (orphaned >= 120 days).
+system/uif2iso: Fix -current build.
+system/unshield: Updated for version 1.7.0.
+system/upass: Removed (orphaned >= 120 days).
+system/usermin: Updated for version 2.591.
+system/v7sh: Fix -current build.
+system/waydroid: Removed (orphaned >= 120 days).
+system/webmin: Updated for version 2.691.
+system/witr: Updated for version 0.5.0
+system/wqy-microhei-font-ttf: Fixed for version 0.2.0_beta.
+system/xar: Fix -current build.
+system/xsettingsd: Updated for version 1.0.4 + new maintainer
+system/yeahconsole: Fix -current build.
++--------------------------+
 Fri Dec 25 02:28:12 UTC 2026
 academic/3D-ICE: Removed (orphaned >= 150 days).
 academic/DRAMPower: Removed (orphaned >= 150 days).
