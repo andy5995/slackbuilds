@@ -1,0 +1,17 @@
+premake5 (build configuration tool)
+
+Premake is a command line utility which reads a scripted definition of
+a software project and, most commonly, uses it to generate project
+files for toolsets like Visual Studio, Xcode, or GNU Make.
+
+Use the built-in general purpose Lua scripting engine (plus lots of
+extras) to make build configuration tasks a breeze.
+
+Build options:
+  TEST=yes   Run the test suite during the build and save the results
+             into the package's doc dir as test_results.txt.
+             Default: no.
+
+AI ASSISTANCE:
+This SlackBuild is LLM-assisted. The maintainer tested it and takes
+full responsibility for the submitted files.
