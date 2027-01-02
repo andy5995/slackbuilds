@@ -22,6 +22,7 @@
 # OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# 20270101 bkw: fix -current build.
 # 20260725 bkw: take over maintenance.
 # 20241211 bkw: fix for new lua (-DLUA_COMPAT_5_3).
 
@@ -63,7 +64,7 @@ else
 fi
 
 # A much more peaceful build
-SLKCFLAGS="$SLKCFLAGS -fno-strict-aliasing -Wno-pointer-sign"
+SLKCFLAGS="$SLKCFLAGS -fno-strict-aliasing -Wno-pointer-sign -std=gnu89"
 
 set -e
 
@@ -84,6 +85,9 @@ sed -i 's/$(XMLTO) -o/$(XMLTO) --skip-validation -o/' doc/Makefile
 for patch in $CWD/patches/*; do
   patch --verbose -p1 < $patch
 done
+
+# -current's /usr/bin/python is python3, this is a python2 script.
+sed -i '1s,python,python2,' doc/tools/asciidoc/asciidoc.py
 
 # patches for no suspend (^Z) and -no-connect by default
 # courtesy of B. Watson.
@@ -170,7 +174,11 @@ CFLAGS="$SLKCFLAGS -L/usr/lib$LIBDIRSUFFIX -DLUA_COMPAT_5_3" \
   $smb \
   --build=$ARCH-slackware-linux
 
-make
+# -current's /usr/bin/python is python3, this is a python2 script.
+sed -i '/^ASCIIDOC/s,python,python2,' Makefile.config
+
+# 20270101 bkw: -current make regression: needs -j1, though 15.0 didn't.
+make -j1
 # html doesn't install so we copy it later
 make -C doc html
 strip src/$PRGNAM
