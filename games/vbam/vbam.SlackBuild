@@ -9,6 +9,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20270101 bkw: fix -current build (get rid of ld.gold).
 # 20251216 bkw: update for v2.2.3.
 # - upstream now bundles their own SFML source, which is always built.
 # - document some hidden optional deps.
@@ -198,8 +199,6 @@ cd build
     -DENABLE_FFMPEG=ON \
     -DENABLE_ONLINEUPDATES=OFF \
     -DENABLE_LIRC=$LIRCOPT \
-    -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=gold" \
-    -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=gold" \
     -DCMAKE_INSTALL_BINDIR=games \
     -DCMAKE_INSTALL_MANDIR=man \
     -DCMAKE_INSTALL_SYSCONFDIR=/etc \
