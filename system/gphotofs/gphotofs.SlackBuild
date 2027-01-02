@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20270101 bkw: fix -current build.
 # 20261021 bkw:
 # - update for v1.0 (new upstream).
 #   This is a "blind" update: I haven't owned a digital camera in
@@ -51,6 +52,7 @@ else
   SLKCFLAGS="-O2"
   LIBDIRSUFFIX=""
 fi
+SLKCFLAGS+=" -std=gnu89"
 
 set -e
 
