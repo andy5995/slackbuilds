@@ -2,7 +2,7 @@
 
 # Slackware build script for LucenePlusPlus
 
-# Copyright 2014-2026 Willy Sudiarto Raharjo <willysr@slackbuilds.org>
+# Copyright 2014-2027 Willy Sudiarto Raharjo <willysr@slackbuilds.org>
 # All rights reserved.
 #
 # Redistribution and use of this script, with or without modification, is
@@ -25,9 +25,8 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=LucenePlusPlus
-VERSION=${VERSION:-3.0.9}
-COMMITID="29fcfed6b4c92710dd16685c9fcc7b8575789ddb"
-BUILD=${BUILD:-4}
+VERSION=${VERSION:-3.0.10}
+BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -67,15 +66,12 @@ set -e
 rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
-rm -rf $PRGNAM-$COMMITID
-unzip $CWD/$PRGNAM-$COMMITID.zip
-cd $PRGNAM-$COMMITID
-chown -R root:root .
-find -L . \
- \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
-  -o -perm 511 \) -exec chmod 755 {} \; -o \
- \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
- -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
+rm -rf $PRGNAM-rel_${VERSION}
+tar xvf $CWD/$PRGNAM-rel_${VERSION}.tar.gz --no-same-owner
+cd $PRGNAM-rel_${VERSION}
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
 
 mkdir -p build
 cd build
