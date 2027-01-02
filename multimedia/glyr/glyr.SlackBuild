@@ -24,6 +24,7 @@
 
 # Now maintained by B. Watson <urchlay@slackware.uk>
 
+# 20270102 bkw: fix curl brokenness. some curl update from patches/ broke this.
 # 20180904 bkw: BUILD=2, fix lyricswiki
 # 20170302 bkw: use long-format github URL
 
@@ -63,13 +64,10 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
   LIBDIRSUFFIX=""
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-  LIBDIRSUFFIX=""
-elif [ "$ARCH" = "x86_64" ]; then
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
   LIBDIRSUFFIX="64"
 else
@@ -84,12 +82,15 @@ mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $PRGNAM-$VERSION
 
-tar xvf $CWD/$PRGNAM-$VERSION.tar.gz
+tar xvf $CWD/$PRGNAM-$VERSION.tar.gz --no-same-owner
 
 cd $PRGNAM-$VERSION
-chown -R root:root .
-find -L .  -perm /111 -a \! -perm 755 -a -exec chmod 755 {} \+ -o \
-        \! -perm /111 -a \! -perm 644 -a -exec chmod 644 {} \+
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+
+# 20270102 bkw: recent curl needs this.
+sed -i 's,<curl/multi.h>,<curl/curl.h>,' lib/core.c
 
 # 20180904 bkw: fix from upstream git, for the lyricswiki provider.
 patch -p1 < $CWD/94967c3.diff
@@ -100,12 +101,13 @@ sed -i "s,-Os,," CMakeLists.txt
 mkdir -p build
 cd build
   cmake \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_C_FLAGS:STRING="$SLKCFLAGS" \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DLIB_SUFFIX=${LIBDIRSUFFIX} \
     -DBUILD_SHARED_LIBS:BOOL=ON \
     -DCMAKE_BUILD_TYPE=Release ..
-  make #VERBOSE=1  # in case you need to see the compile commands
+  make VERBOSE=1
   make install/strip DESTDIR=$PKG
 cd ..
 
@@ -114,11 +116,12 @@ cd ..
 # Formatter::HTML::Textile perl module. I could have generated plain
 # text, but the URLs don't show up in it. I didn't build the API
 # docs, but README.html has a link to them on the author's site.
-mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p $PKGDOC
 cp -a AUTHORS CHANGELOG COPYING state_of_providers.txt \
-      $PKG/usr/doc/$PRGNAM-$VERSION
-cat $CWD/README.html > $PKG/usr/doc/$PRGNAM-$VERSION/README.html
-cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+      $PKGDOC
+cat $CWD/README.html > $PKGDOC/README.html
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
