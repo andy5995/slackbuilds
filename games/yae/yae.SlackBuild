@@ -6,6 +6,7 @@
 
 # Licensed under the WTFPL. See http://www.wtfpl.net/txt/copying/ for details.
 
+# 20270101 bkw: fix -current (pre-16.0) build.
 # 20211011 bkw: BUILD=2
 # - fix -current build (-fcommon).
 # - link with -laoss, makes audio work on ALSA or pulseaudio systems.
@@ -38,16 +39,17 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-if [ "$ARCH" = "i586" ]; then
-  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
   LIBDIRSUFFIX=""
-elif [ "$ARCH" = "i686" ]; then
-  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
-  LIBDIRSUFFIX=""
-else
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
   SLKCFLAGS="-O2 -fPIC"
   LIBDIRSUFFIX="64"
+else
+  SLKCFLAGS="-O2"
+  LIBDIRSUFFIX=""
 fi
+SLKCFLAGS+=" -std=gnu89 -fcommon"
 
 set -e
 
@@ -55,10 +57,8 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $PRGNAM-$VERSION
-tar xvf $CWD/$PRGNAM-$VERSION.tgz
+tar xvf $CWD/$PRGNAM-$VERSION.tgz --no-same-owner
 cd $PRGNAM-$VERSION
-chown -R root:root .
-
 # Diverging from standard boilerplate here due to annoying permissions in
 # upstream tarball. SBo admins, please don't "fix" this, it's for a reason.
 find . \
@@ -115,8 +115,6 @@ CONFSUB=/usr/share/libtool/config/config.sub
 cp $CONFSUB .
 autoreconf -if
 
-SLKCFLAGS+=" -fcommon"
-
 LIBS="-laoss" \
 CFLAGS="$SLKCFLAGS" \
 CXXFLAGS="$SLKCFLAGS" \
@@ -144,7 +142,7 @@ gzip -9c < $CWD/$PRGNAM.1 > $PKG/usr/man/man1/$PRGNAM.1.gz
 # The others are renamed copies of stuff from asimov. Probably not legal
 # to distribute for copyright reasons, but ftp.asimov.net has had this stuff
 # available for maybe 15 years and nobody's complained yet.
-tar xvf $CWD/$PRGNAM-roms.tar.gz
+tar xvf $CWD/$PRGNAM-roms.tar.gz --no-same-owner
 mkdir -p $PKG/usr/share/$PRGNAM
 install -m0644 -oroot -groot \
   $PRGNAM-roms/*.ROM $PRGNAM-roms/*.dsk \
@@ -173,10 +171,11 @@ done
 mkdir -p $PKG/usr/share/pixmaps
 ln -s ../icons/hicolor/64x64/apps/$PRGNAM.png $PKG/usr/share/pixmaps/$PRGNAM.png
 
-mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
-cat $PRGNAM-roms/README > $PKG/usr/doc/$PRGNAM-$VERSION/README.roms
-cp -a README* Readme* ChangeLog *.txt $PKG/usr/doc/$PRGNAM-$VERSION
-cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p $PKGDOC
+cat $PRGNAM-roms/README > $PKGDOC/README.roms
+cp -a README* Readme* ChangeLog *.txt $PKGDOC
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
